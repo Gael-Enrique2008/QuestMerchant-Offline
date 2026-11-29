@@ -1,13 +1,14 @@
+import { t, translate, isEnglish } from "../lib/i18n"
 export function Loading() {
-  return <div className="state-card">Cargando...</div>
+  return <div className="state-card">{t('Cargando...', 'Loading...')}</div>
 }
 
 export function ErrorBox({ message, retry }) {
   return (
     <div className="state-card error-box">
-      <strong>No se pudo cargar</strong>
-      <span>{message}</span>
-      {retry && <button onClick={retry}>Reintentar</button>}
+      <strong>{t('No se pudo cargar', 'Could not load')}</strong>
+      <span>{message === "Esta consulta no está guardada. Conéctate a Internet y vuelve a intentarlo." ? t(message, "This query has not been saved. Connect to the internet and try again.") : message}</span>
+      {retry && <button onClick={retry}>{t('Reintentar', 'Retry')}</button>}
     </div>
   )
 }

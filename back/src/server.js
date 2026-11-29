@@ -15,6 +15,7 @@ import { mkdirSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { mercadoPagoWebhookRouter } from "./routes/mercadopagoWebhook.js"
 import { paypalWebhookRouter } from "./routes/paypalWebhook.js"
+import { translationRouter } from "./routes/translationRouter.js"
 import { createServer } from "node:http"
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer"
 import { makeExecutableSchema } from "@graphql-tools/schema"
@@ -35,6 +36,7 @@ cloudinary.config({
 
 app.use("/webhooks", mercadoPagoWebhookRouter)
 app.use("/webhooks", paypalWebhookRouter)
+app.use("/api/translations", translationRouter)
 
 const uploadsDir = fileURLToPath(
   new URL("../uploads/", import.meta.url)

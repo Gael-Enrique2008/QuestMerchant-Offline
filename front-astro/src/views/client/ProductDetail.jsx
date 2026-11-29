@@ -1,3 +1,5 @@
+import { t, isEnglish } from "../../lib/i18n"
+import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
 
 import { useEffect, useState } from "react"
 import ClientShell from "../../components/ClientShell"
@@ -29,6 +31,7 @@ export default function ProductDetail({ id }) {
     []
   )
 
+  const { translate, unavailable } = useCatalogTranslations({ ...productQuery.data, ...categoryQuery.data })
   const product = productQuery.data?.producto
 
   const categoriasProducto =
@@ -103,7 +106,7 @@ export default function ProductDetail({ id }) {
       cantidad
     )
 
-    setToast("Agregado al carrito")
+    setToast(t('Agregado al carrito', 'Added to cart'))
   }
 
   return (
@@ -114,6 +117,7 @@ export default function ProductDetail({ id }) {
       }
       onCategory={() => navigate("/")}
     >
+      {unavailable && <p role="status">Some translations are unavailable. Original text is shown.</p>}
       {toast && (
         <div className="toast" role="status">
           {toast}
@@ -137,11 +141,10 @@ export default function ProductDetail({ id }) {
         !productQuery.error &&
         !product?.activo && (
           <div className="detail-info">
-            <h1>Producto no disponible</h1>
+            <h1>{t('Producto no disponible', 'Product unavailable')}</h1>
 
             <p>
-              Este producto fue retirado del
-              catálogo o ya no está disponible.
+              {t("Este producto fue retirado del catálogo o ya no está disponible.", "This product was removed from the catalog or is no longer available.")}
             </p>
 
             <button
@@ -149,7 +152,7 @@ export default function ProductDetail({ id }) {
               className="ghost"
               onClick={() => navigate("/")}
             >
-              Volver al catálogo
+              {t('Volver al catálogo', 'Back to catalog')}
             </button>
           </div>
         )}
@@ -160,7 +163,7 @@ export default function ProductDetail({ id }) {
             <img
               className="detail-image"
               src={product.imagen || "/images/dados-arcanos.jpg"}
-              alt={product.nombre}
+              alt={translate(product.nombre)}
               width={800}
               height={600}
               loading="eager"
@@ -177,19 +180,19 @@ export default function ProductDetail({ id }) {
                     className="pill"
                     key={categoria.id}
                   >
-                    {categoria.nombre}
+                    {translate(categoria.nombre)}
                   </span>
                 ))
               ) : (
                 <span className="pill">
-                  Sin categoría
+                  {t('Sin categoría', 'Uncategorized')}
                 </span>
               )}
             </div>
 
-            <h1>{product.nombre}</h1>
+            <h1>{translate(product.nombre)}</h1>
 
-            <p>{product.descripcion}</p>
+            <p>{translate(product.descripcion)}</p>
 
             <strong className="detail-price">
               $
@@ -206,8 +209,8 @@ export default function ProductDetail({ id }) {
               }
             >
               {stock > 0
-                ? `${stock} disponibles`
-                : "Agotado"}
+                ? `${stock} ${t("disponibles", "available")}`
+                : t('Agotado', 'Sold out')}
             </span>
 
             <div className="quantity-row">
@@ -220,7 +223,7 @@ export default function ProductDetail({ id }) {
                     Math.max(1, q - 1)
                   )
                 }
-                aria-label="Disminuir cantidad"
+                aria-label={t('Disminuir cantidad', 'Decrease quantity')}
               >
                 −
               </button>
@@ -236,7 +239,7 @@ export default function ProductDetail({ id }) {
                     Math.min(stock, q + 1)
                   )
                 }
-                aria-label="Aumentar cantidad"
+                aria-label={t('Aumentar cantidad', 'Increase quantity')}
               >
                 +
               </button>
@@ -249,8 +252,8 @@ export default function ProductDetail({ id }) {
                 disabled={!disponible}
               >
                 {disponible
-                  ? "Agregar al carrito"
-                  : "Sin existencias"}
+                  ? t('Agregar al carrito', 'Add to cart')
+                  : t('Sin existencias', 'Out of stock')}
               </button>
 
               <button
@@ -258,7 +261,7 @@ export default function ProductDetail({ id }) {
                 className="ghost"
                 onClick={() => navigate("/")}
               >
-                Volver
+                {t('Volver', 'Back')}
               </button>
             </div>
           </div>

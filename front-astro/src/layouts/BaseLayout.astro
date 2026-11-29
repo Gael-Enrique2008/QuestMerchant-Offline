@@ -2,24 +2,39 @@
 ---
 import "../styles/global.css"
 import "../styles/styles.css"
+    import "../styles/responsive.css"
+    import { getRelativeLocaleUrl } from "astro:i18n"
+
+    const locale = Astro.currentLocale === "en" ? "en" : "es"
+    const en = locale === "en"
+    const path = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/"
+    const localized = path === "/" || /^\/producto\/[^/]+\/?$/.test(path)
+    const esUrl = getRelativeLocaleUrl("es", path.slice(1))
+    const enUrl = getRelativeLocaleUrl("en", path.slice(1))
+    const absolute = (url: string) => new URL(url, Astro.site ?? Astro.url).href
 
 const {
   title = "Quest Merchant | Tienda de juegos de rol",
-  description = "Descubre manuales, dados, miniaturas y accesorios para tus aventuras de rol en Quest Merchant.",
+  description = en ? "Discover rulebooks, dice, miniatures and accessories for role-playing games." : "Descubre manuales, dados, miniaturas y accesorios para tus aventuras de rol en Quest Merchant.",
   noReferrer = false
 } = Astro.props
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0"
+      content="width=device-width, initial-scale=1, viewport-fit=cover.0"
     />
 
     <title>{title}</title>
+        {localized && <>
+          <link rel="alternate" hreflang="es" href={absolute(esUrl)} />
+          <link rel="alternate" hreflang="en" href={absolute(enUrl)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(esUrl)} />
+        </>}
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" href="/icons/quest-192.png" />
     <link rel="apple-touch-icon" href="/icons/quest-192.png" />

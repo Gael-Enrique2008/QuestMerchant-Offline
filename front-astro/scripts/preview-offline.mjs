@@ -48,7 +48,7 @@ createServer(async (incoming, outgoing) => {
       return
     }
 
-    const pathname = url.pathname === "/" ? "/index.html" : decodeURIComponent(url.pathname)
+    const pathname = url.pathname === "/" ? "/index.html" : ["/en", "/en/"].includes(url.pathname) ? "/en/index.html" : decodeURIComponent(url.pathname)
     const file = resolve(root, "." + pathname)
     const mime = types[extname(file)]
     if (file.startsWith(root + sep) && mime) {

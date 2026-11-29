@@ -1,4 +1,4 @@
-<button id="install-quest" type="button" hidden>Instalar Quest Merchant</button>
+<button id="install-quest" type="button" hidden>{Astro.currentLocale === "en" ? "Install Quest Merchant" : "Instalar Quest Merchant"}</button>
 
 <script>
   interface InstallPrompt extends Event {
@@ -31,8 +31,8 @@
 <style>
   button {
     position: fixed;
-    right: 1rem;
-    bottom: 1rem;
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     z-index: 10;
     border: 0;
     border-radius: 1.5rem;

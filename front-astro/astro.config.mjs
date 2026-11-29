@@ -7,6 +7,12 @@ import { AstroPWAIntegration } from "@vite-pwa/astro"
 
 export default defineConfig({
   output: "server",
+      site: process.env.PUBLIC_SITE_URL || process.env.URL || undefined,
+      i18n: {
+        defaultLocale: "es",
+        locales: ["es", "en"],
+        routing: { prefixDefaultLocale: false }
+      },
   integrations: [
     react(),
     AstroPWAIntegration({
@@ -31,9 +37,9 @@ export default defineConfig({
       injectRegister: false,
       buildSW: {
         swSrc: "src/sw.js",
-        globPatterns: ["index.html", "offline.html", "_astro/**/*.{css,js,woff2}", "icons/*.png", "favicon.{svg,ico}"],
+        globPatterns: ["index.html", "en/index.html", "offline.html", "offline-en.html", "_astro/**/*.{css,js,woff2}", "icons/*.png", "favicon.{svg,ico}"],
         manifestTransforms: [async (entries) => ({
-          manifest: entries.map((entry) => entry.url === "index.html" ? { ...entry, url: "/" } : entry),
+          manifest: entries.map((entry) => entry.url === "index.html" ? { ...entry, url: "/" } : entry.url === "en/index.html" ? { ...entry, url: "/en" } : entry),
           warnings: []
         })]
       }

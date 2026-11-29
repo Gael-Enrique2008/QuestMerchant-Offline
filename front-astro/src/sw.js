@@ -82,7 +82,7 @@ async function remember(cache, key, response) {
 }
 
 async function pageNetworkFirst(request, url) {
-  const publicPage = url.pathname === "/" || /^\/producto\/[^/]+\/?$/.test(url.pathname)
+  const publicPage = /^(?:\/en)?\/?$/.test(url.pathname) || /^(?:\/en)?\/producto\/[^/]+\/?$/.test(url.pathname)
   const cache = await caches.open(await pagesName)
   const key = url.origin + (url.pathname.replace(/\/$/, "") || "/")
 
@@ -101,12 +101,12 @@ async function pageNetworkFirst(request, url) {
     if (publicPage) {
       const saved = await cache.match(key)
       if (saved) return saved
-      if (url.pathname === "/") {
-        const home = await shell.match("/")
+      if (/^(?:\/en)?\/?$/.test(url.pathname)) {
+        const home = await shell.match(url.pathname.startsWith("/en") ? "/en" : "/")
         if (home) return home
       }
     }
-    return (await shell.match(fallbackUrl)) || Response.error()
+    return (await shell.match(/^\/en(?:\/|$)/.test(url.pathname) ? "/offline-en.html" : fallbackUrl)) || Response.error()
   }
 }
 

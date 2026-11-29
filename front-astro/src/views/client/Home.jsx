@@ -1,3 +1,5 @@
+import { t, isEnglish } from "../../lib/i18n"
+import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
 
 import { useEffect, useState } from "react"
 import ClientShell from "../../components/ClientShell"
@@ -29,7 +31,7 @@ export default function Home() {
   } = useApi(
     Q_CATALOGO,
     {
-      busqueda: search || null,
+      busqueda: isEnglish() ? null : search || null,
       categoriaId: categoryId
     },
     [search, categoryId, usuario?.id]
@@ -42,8 +44,13 @@ export default function Home() {
     setFavoritoError("")
   }, [usuario?.id])
 
+  const { translate, unavailable } = useCatalogTranslations(data)
   const categories = data?.categorias || []
-  const products = data?.productos || []
+  const products = (data?.productos || []).filter(product =>
+        !isEnglish() || [product.nombre, product.descripcion].some(value =>
+          String(translate(value) ?? "").toLowerCase().includes(search.toLowerCase())
+        )
+      )
 
   const obtenerEstadoFavorito = (producto) => {
     const id = String(producto.id)
@@ -72,7 +79,7 @@ export default function Home() {
 
     if (!producto || !producto.activo) {
       setFavoritoError(
-        "Este producto no está disponible."
+        t('Este producto no está disponible.', 'This product is unavailable.')
       )
       return
     }
@@ -101,7 +108,7 @@ export default function Home() {
         typeof resultado?.alternarFavorito !== "boolean"
       ) {
         throw new Error(
-          "No se pudo confirmar el estado del favorito."
+          t('No se pudo confirmar el estado del favorito.', 'Could not confirm favorite status.')
         )
       }
 
@@ -122,7 +129,7 @@ export default function Home() {
 
       setFavoritoError(
         err.message ||
-        "No se pudo actualizar el producto favorito."
+        t('No se pudo actualizar el producto favorito.', 'Could not update favorite.')
       )
     } finally {
       setFavoritoPendiente(null)
@@ -153,11 +160,10 @@ export default function Home() {
             QUEST MERCHANT
           </span>
 
-          <h1>Equipa la próxima aventura.</h1>
+          <h1>{t('Equipa la próxima aventura.', 'Gear up for your next adventure.')}</h1>
 
           <p>
-            Manuales, dados, accesorios y miniaturas
-            para jugadores y Dungeon Masters.
+            {t("Manuales, dados, accesorios y miniaturas para jugadores y Dungeon Masters.", "Rulebooks, dice, accessories and miniatures for players and Dungeon Masters.")}
           </p>
         </div>
 
@@ -165,32 +171,33 @@ export default function Home() {
       </section>
 
       <section className="catalog-section">
+        {unavailable && <p role="status">Some translations are unavailable. Original text is shown.</p>}
         <div className="section-heading">
           <div>
             <span className="eyebrow">
-              CATÁLOGO
+              {t('CATÁLOGO', 'CATALOG')}
             </span>
 
             <h2>
               {categoryId
-                ? categories.find(
+                ? translate(categories.find(
                     (item) =>
                       String(item.id) === String(categoryId)
-                  )?.nombre || "Productos"
-                : "Todos los productos"}
+                  )?.nombre) || t('Productos', 'Products')
+                : t('Todos los productos', 'All products')}
             </h2>
           </div>
 
           {!loading && !error && (
             <span>
-              {products.length} resultados
+              {products.length} {t("resultados", "results")}
             </span>
           )}
         </div>
 
         <div
           className="catalog-categories"
-          aria-label="Categorías de productos"
+          aria-label={t('Categorías de productos', 'Product categories')}
         >
           <button
             type="button"
@@ -202,7 +209,7 @@ export default function Home() {
             onClick={() => seleccionarCategoria(null)}
             aria-pressed={categoryId === null}
           >
-            Todos
+            {t('Todos', 'All')}
           </button>
 
           {categories.map((category) => (
@@ -221,7 +228,7 @@ export default function Home() {
                 String(categoryId) === String(category.id)
               }
             >
-              {category.nombre}
+              {translate(category.nombre)}
             </button>
           ))}
         </div>
@@ -252,6 +259,7 @@ export default function Home() {
               <ProductCard
                 key={product.id}
                 product={product}
+                translate={translate}
                 priority={index === 0}
                 onOpen={(id) => navigate(`/producto/${id}`)}
               />
@@ -261,10 +269,9 @@ export default function Home() {
 
         {!loading && !error && products.length === 0 && (
           <div className="empty-state">
-            <h3>No encontramos productos</h3>
+            <h3>{t('No encontramos productos', 'No products found')}</h3>
             <p>
-              Intenta cambiar la búsqueda o
-              seleccionar otra categoría.
+              {t("Intenta cambiar la búsqueda o seleccionar otra categoría.", "Try changing your search or selecting another category.")}
             </p>
           </div>
         )}

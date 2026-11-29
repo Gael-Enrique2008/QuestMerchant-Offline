@@ -1,0 +1,81 @@
+/* Mobile-first, después de los estilos anteriores */
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .client-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top, 0px)
+               env(safe-area-inset-right, 0px)
+               env(safe-area-inset-bottom, 0px)
+               env(safe-area-inset-left, 0px);
+    }
+
+    .client-shell .topbar {
+      position: relative;
+      inset: auto;
+      height: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px;
+      padding: 12px;
+    }
+
+    .client-shell .brand { font-size: 20px; white-space: normal; }
+    .client-shell .top-actions { flex-wrap: wrap; min-width: 0; gap: 6px; }
+    .client-shell .top-actions button { white-space: normal; min-height: 40px; }
+    .client-shell .topbar-search { order: 3; flex: 1 0 100%; max-width: none; }
+    .client-shell .search { min-width: 0; width: 100%; }
+    .client-shell .language-select { width: auto; min-height: 40px; padding: 6px 8px; }
+    .client-shell .account-menu { max-width: calc(100vw - 40px); }
+    .client-shell .content.content-full { padding: 12px 10px 30px; }
+    .client-shell .hero { min-height: 0; padding: 20px; }
+    .client-shell .hero h1 { font-size: clamp(26px, 6vw, 42px); }
+    .client-shell .hero-rune { display: none; }
+    .client-shell .section-heading { flex-wrap: wrap; }
+    .client-shell .catalog-categories { flex-wrap: wrap; overflow: visible; }
+    .client-shell .product-grid, .client-shell .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .client-shell .product-grid > *, .client-shell .detail-grid > * { min-width: 0; }
+    .client-shell .product-card, .client-shell .detail-info { overflow-wrap: anywhere; }
+    .client-shell .product-meta { flex-wrap: wrap; }
+    .client-shell .detail-image-wrap, .client-shell .detail-info { padding: 16px; }
+    .client-shell .detail-image { max-width: 100%; height: auto; }
+    .client-shell .button-row { flex-wrap: wrap; }
+    .client-shell .footer { padding: 16px 12px; }
+
+    @media (min-width: 360px) {
+      .client-shell .content.content-full { padding: 16px 14px 36px; }
+      .client-shell .topbar { margin: 10px; }
+    }
+
+    @media (min-width: 768px) {
+      .client-shell .topbar { margin: 12px 18px; gap: 12px; }
+      .client-shell .topbar-search { order: 3; flex: 1 0 100%; }
+      .client-shell .content.content-full { padding: 24px 24px 42px; }
+      .client-shell .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .client-shell .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    }
+
+    @media (min-width: 1200px) {
+      .client-shell .topbar { flex-wrap: nowrap; padding: 12px 23px; }
+      .client-shell .topbar-search { order: 0; flex: 1 1 0; max-width: 570px; }
+      .client-shell .content.content-full { padding: 24px 32px 42px; }
+      .client-shell .hero-rune { display: block; }
+      .client-shell .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 23px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) {
+      .client-shell .hero { min-height: 0; padding: 16px; }
+      .client-shell .topbar { position: relative; }
+    }
+
+    @media (display-mode: standalone) {
+      .client-shell { min-height: 100dvh; }
+    }
+    
