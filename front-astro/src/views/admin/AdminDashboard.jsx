@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import { useEffect } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
 import { Q_DASHBOARD } from "../../lib/queries"
@@ -14,7 +15,7 @@ const formatoDinero = (valor) =>
 const formatoFecha = (fecha) =>
   fecha
     ? new Date(fecha).toLocaleString("es-MX")
-    : "Sin fecha"
+    : translate("Sin fecha")
 
 const nombreProveedor = (proveedor) => {
   switch (proveedor) {
@@ -23,7 +24,7 @@ const nombreProveedor = (proveedor) => {
     case "MERCADO_PAGO":
       return "Mercado Pago"
     default:
-      return proveedor || "Sin proveedor"
+      return proveedor || translate("Sin proveedor")
   }
 }
 
@@ -85,7 +86,7 @@ export default function AdminDashboard() {
     return (
       <ErrorBox
         message={
-          error || "No se pudo cargar el Dashboard"
+          error || translate("No se pudo cargar el Dashboard")
         }
         retry={reload}
       />
@@ -97,13 +98,13 @@ export default function AdminDashboard() {
   // ======================================
 
   const cards = [
-    ["Productos", stats.productos],
-    ["Categorías", stats.categorias],
-    ["Usuarios", stats.usuarios],
-    ["Pedidos", stats.pedidos],
+    [translate("Productos"), stats.productos],
+    [translate("Categorías"), stats.categorias],
+    [translate("Usuarios"), stats.usuarios],
+    [translate("Pedidos"), stats.pedidos],
     ["Pendientes", stats.pedidosPendientes],
     ["Pagados", stats.pedidosPagados],
-    ["Stock bajo", stats.stockBajo],
+    [translate("Stock bajo"), stats.stockBajo],
     ["Ventas", formatoDinero(stats.ventas)]
   ]
 
@@ -119,7 +120,7 @@ export default function AdminDashboard() {
       <div className="admin-title">
         <div>
           <span className="eyebrow">
-            RESUMEN
+            {translate("RESUMEN")}
           </span>
 
           <h1>Dashboard</h1>
@@ -131,7 +132,7 @@ export default function AdminDashboard() {
         >
           {loading
             ? "Actualizando..."
-            : "Actualizar"}
+            : translate("Actualizar")}
         </button>
       </div>
 
@@ -139,8 +140,8 @@ export default function AdminDashboard() {
 
       {error && data && (
         <div className="state-card error-box">
-          No se pudieron actualizar los datos:
-          {" "}{error}
+          {translate("No se pudieron actualizar los datos:")}
+          {" "}{translate(error)}
         </div>
       )}
 
@@ -152,7 +153,7 @@ export default function AdminDashboard() {
             className="metric-card"
             key={label}
           >
-            <span>{label}</span>
+            <span>{translate(label)}</span>
             <strong>{value}</strong>
           </div>
         ))}
@@ -166,10 +167,10 @@ export default function AdminDashboard() {
         <div className="panel-head">
           <div>
             <span className="eyebrow">
-              ACTIVIDAD
+              {translate("ACTIVIDAD")}
             </span>
 
-            <h2>Últimos pedidos</h2>
+            <h2>{translate("Últimos pedidos")}</h2>
           </div>
         </div>
 
@@ -177,11 +178,11 @@ export default function AdminDashboard() {
           <table>
             <thead>
               <tr>
-                <th>Pedido</th>
-                <th>Cliente</th>
-                <th>Fecha</th>
+                <th>{translate("Pedido")}</th>
+                <th>{translate("Cliente")}</th>
+                <th>{translate("Fecha")}</th>
                 <th>Total</th>
-                <th>Estado</th>
+                <th>{translate("Estado")}</th>
               </tr>
             </thead>
 
@@ -192,7 +193,7 @@ export default function AdminDashboard() {
 
                   <td>
                     {order.usuario?.nombre ||
-                      "Invitado"}
+                      translate("Invitado")}
                   </td>
 
                   <td>
@@ -212,7 +213,7 @@ export default function AdminDashboard() {
               {pedidos.length === 0 && (
                 <tr>
                   <td colSpan={5}>
-                    No hay pedidos registrados.
+                    {translate("No hay pedidos registrados.")}
                   </td>
                 </tr>
               )}
@@ -229,14 +230,14 @@ export default function AdminDashboard() {
         <div className="panel-head">
           <div>
             <span className="eyebrow">
-              TRANSACCIONES EN TIEMPO REAL
+              {translate("TRANSACCIONES EN TIEMPO REAL")}
             </span>
 
-            <h2>Últimas fichas de pago</h2>
+            <h2>{translate("Últimas fichas de pago")}</h2>
           </div>
 
           <span className="pill">
-            En vivo
+            {translate("En vivo")}
           </span>
         </div>
 
@@ -244,12 +245,12 @@ export default function AdminDashboard() {
           <table>
             <thead>
               <tr>
-                <th>Pedido</th>
-                <th>Proveedor</th>
-                <th>Referencia</th>
-                <th>Monto</th>
-                <th>Fecha</th>
-                <th>Estado</th>
+                <th>{translate("Pedido")}</th>
+                <th>{translate("Proveedor")}</th>
+                <th>{translate("Referencia")}</th>
+                <th>{translate("Monto")}</th>
+                <th>{translate("Fecha")}</th>
+                <th>{translate("Estado")}</th>
               </tr>
             </thead>
 
@@ -294,8 +295,7 @@ export default function AdminDashboard() {
               {pagosRecientes.length === 0 && (
                 <tr>
                   <td colSpan={6}>
-                    No hay fichas de pago
-                    registradas.
+                    {translate("No hay fichas de pago registradas.")}
                   </td>
                 </tr>
               )}
@@ -312,25 +312,25 @@ export default function AdminDashboard() {
         <div>
           <strong>REST</strong>
           <span>PayPal / Mercado Pago</span>
-          <small>Integración de pagos</small>
+          <small>{translate("Integración de pagos")}</small>
         </div>
 
         <div>
           <strong>SOAP</strong>
-          <span>Facturación XML</span>
-          <small>Pendiente</small>
+          <span>{translate("Facturación XML")}</span>
+          <small>{translate("Pendiente")}</small>
         </div>
 
         <div>
           <strong>MCP</strong>
-          <span>Asistente IA</span>
-          <small>Pendiente</small>
+          <span>{translate("Asistente IA")}</span>
+          <small>{translate("Pendiente")}</small>
         </div>
 
         <div>
           <strong>gRPC</strong>
-          <span>App móvil</span>
-          <small>Pendiente</small>
+          <span>{translate("App móvil")}</span>
+          <small>{translate("Pendiente")}</small>
         </div>
       </div>
 

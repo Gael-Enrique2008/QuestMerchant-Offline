@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import Skeleton from "./Skeleton";
 
 export function ProductSkeleton() {
@@ -42,7 +43,7 @@ export function ProductGridSkeleton({ count = 8 }) {
     <div
       className="product-grid"
       role="status"
-      aria-label="Cargando productos"
+      aria-label={translate("Cargando productos")}
       aria-busy="true"
     >
       {Array.from({ length: count }, (_, index) => (

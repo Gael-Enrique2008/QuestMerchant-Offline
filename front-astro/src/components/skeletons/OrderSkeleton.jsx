@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import Skeleton from "./Skeleton";
 
 export function OrderSkeleton({
@@ -68,7 +69,7 @@ export function OrderListSkeleton({
           : "order-list"
       }
       role="status"
-      aria-label="Cargando pedidos"
+      aria-label={translate("Cargando pedidos")}
       aria-busy="true"
     >
       {Array.from({ length: count }, (_, index) => (

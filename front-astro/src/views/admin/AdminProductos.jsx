@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import { useRef, useState } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
 import { mutateGraphQL } from "../../lib/apollo"
@@ -136,7 +137,7 @@ export default function AdminProducts() {
 
     if (!url) {
       throw new Error(
-        "Falta configurar PUBLIC_GRAPHQL_URL"
+        translate("Falta configurar PUBLIC_GRAPHQL_URL")
       )
     }
 
@@ -155,7 +156,7 @@ export default function AdminProducts() {
 
     if (!TIPOS_PERMITIDOS.includes(archivo.type)) {
       setError(
-        "Solo se permiten imágenes JPG, PNG o WebP."
+        translate("Solo se permiten imágenes JPG, PNG o WebP.")
       )
 
       setArchivoImagen(null)
@@ -165,7 +166,7 @@ export default function AdminProducts() {
 
     if (archivo.size > MAX_IMAGEN) {
       setError(
-        "La imagen no puede superar los 5 MB."
+        translate("La imagen no puede superar los 5 MB.")
       )
 
       setArchivoImagen(null)
@@ -263,7 +264,7 @@ export default function AdminProducts() {
 
     if (!token) {
       throw new Error(
-        "Debes iniciar sesión para subir imágenes."
+        translate("Debes iniciar sesión para subir imágenes.")
       )
     }
 
@@ -290,25 +291,25 @@ export default function AdminProducts() {
         useAuthStore.getState().logout()
 
         throw new Error(
-          "Tu sesión expiró. Inicia sesión nuevamente."
+          translate("Tu sesión expiró. Inicia sesión nuevamente.")
         )
       }
 
       if (respuesta.status === 403) {
         throw new Error(
-          "No tienes permisos para subir imágenes."
+          translate("No tienes permisos para subir imágenes.")
         )
       }
 
       if (respuesta.status === 413) {
         throw new Error(
-          "La imagen supera el tamaño permitido."
+          translate("La imagen supera el tamaño permitido.")
         )
       }
 
       throw new Error(
         resultado.mensaje ||
-        `Error al subir imagen (${respuesta.status})`
+        `${translate("Error al subir imagen")} (${respuesta.status})`
       )
     }
 
@@ -328,11 +329,11 @@ export default function AdminProducts() {
       urlImagen = new URL(resultado.imagen)
 
       if (urlImagen.protocol !== "https:") {
-        throw new Error("Protocolo inválido")
+        throw new Error(translate("Protocolo inválido"))
       }
     } catch {
       throw new Error(
-        "La URL de la imagen devuelta por el servidor es inválida."
+        translate("La URL de la imagen devuelta por el servidor es inválida.")
       )
     }
 
@@ -356,19 +357,19 @@ export default function AdminProducts() {
 
       if (!categoriaPrincipal) {
         throw new Error(
-          "Selecciona una categoría principal."
+          translate("Selecciona una categoría principal.")
         )
       }
 
       if (!categoriasSeleccionadas.length) {
         throw new Error(
-          "Selecciona al menos una categoría."
+          translate("Selecciona al menos una categoría.")
         )
       }
 
       if (!categoriasSeleccionadas.includes(categoriaPrincipal)) {
         throw new Error(
-          "La categoría principal debe estar seleccionada."
+          translate("La categoría principal debe estar seleccionada.")
         )
       }
 
@@ -377,13 +378,13 @@ export default function AdminProducts() {
 
       if (!Number.isFinite(precio) || precio < 0) {
         throw new Error(
-          "Ingresa un precio válido."
+          translate("Ingresa un precio válido.")
         )
       }
 
       if (!Number.isInteger(stock) || stock < 0) {
         throw new Error(
-          "El stock debe ser un número entero positivo o cero."
+          translate("El stock debe ser un número entero positivo o cero.")
         )
       }
 
@@ -430,7 +431,7 @@ export default function AdminProducts() {
 
       setError(
         err.message ||
-        "Ocurrió un error al guardar el producto."
+        translate("Ocurrió un error al guardar el producto.")
       )
     } finally {
       setGuardando(false)
@@ -438,7 +439,7 @@ export default function AdminProducts() {
   }
 
   const remove = async (id) => {
-    if (!window.confirm("¿Desactivar este producto?")) {
+    if (!window.confirm(translate("¿Desactivar este producto?"))) {
       return
     }
 
@@ -454,7 +455,7 @@ export default function AdminProducts() {
     } catch (err) {
       setError(
         err.message ||
-        "No se pudo desactivar el producto."
+        translate("No se pudo desactivar el producto.")
       )
     }
   }
@@ -464,7 +465,7 @@ export default function AdminProducts() {
       <TableSkeleton
         rows={8}
         columns={6}
-        title="Productos"
+        title={translate("Productos")}
       />
     )
   }
@@ -482,8 +483,8 @@ export default function AdminProducts() {
     <>
       <div className="admin-title">
         <div>
-          <span className="eyebrow">CATÁLOGO</span>
-          <h1>Productos</h1>
+          <span className="eyebrow">{translate("CATÁLOGO")}</span>
+          <h1>{translate("Productos")}</h1>
         </div>
       </div>
 
@@ -492,8 +493,8 @@ export default function AdminProducts() {
           <div className="panel-head">
             <h2>
               {editing
-                ? "Editar producto"
-                : "Nuevo producto"}
+                ? translate("Editar producto")
+                : translate("Nuevo producto")}
             </h2>
           </div>
 
@@ -502,7 +503,7 @@ export default function AdminProducts() {
             onSubmit={submit}
           >
             <label>
-              Nombre
+              {translate("Nombre")}
               <input
                 value={form.nombre}
                 onChange={(e) =>
@@ -517,7 +518,7 @@ export default function AdminProducts() {
             </label>
 
             <label>
-              Descripción
+              {translate("Descripción")}
               <textarea
                 value={form.descripcion}
                 onChange={(e) =>
@@ -532,7 +533,7 @@ export default function AdminProducts() {
 
             <div className="form-grid">
               <label>
-                Precio
+                {translate("Precio")}
                 <input
                   type="number"
                   min="0"
@@ -569,7 +570,7 @@ export default function AdminProducts() {
             </div>
 
             <label>
-              Seleccionar imagen
+              {translate("Seleccionar imagen")}
               <input
                 ref={inputImagenRef}
                 type="file"
@@ -581,17 +582,17 @@ export default function AdminProducts() {
 
             {archivoImagen && (
               <span>
-                Imagen seleccionada: {archivoImagen.name}
+                {translate("Imagen seleccionada:")} {archivoImagen.name}
               </span>
             )}
 
             {editing && form.imagen && !archivoImagen && (
               <div>
-                <span>Imagen actual:</span>
+                <span>{translate("Imagen actual:")}</span>
                 <div style={{ marginTop: "8px" }}>
                   <img
                     src={form.imagen}
-                    alt="Imagen actual del producto"
+                    alt={translate("Imagen actual del producto")}
                     style={{
                       width: "100px",
                       height: "100px",
@@ -604,7 +605,7 @@ export default function AdminProducts() {
             )}
 
             <label>
-              Categoría principal
+              {translate("Categoría principal")}
               <select
                 value={form.categoriaId}
                 onChange={(e) =>
@@ -614,7 +615,7 @@ export default function AdminProducts() {
                 required
               >
                 <option value="">
-                  Selecciona
+                  {translate("Selecciona")}
                 </option>
 
                 {categorias.map((categoria) => (
@@ -622,20 +623,18 @@ export default function AdminProducts() {
                     key={categoria.id}
                     value={categoria.id}
                   >
-                    {categoria.nombre}
-                    {!categoria.activo ? " (inactiva)" : ""}
+                    {translate(categoria.nombre)}
+                    {!categoria.activo ? translate(" (inactiva)") : ""}
                   </option>
                 ))}
               </select>
             </label>
 
             <fieldset className="product-category-fieldset">
-              <legend>Categorías del producto</legend>
+              <legend>{translate("Categorías del producto")}</legend>
 
               <p className="product-category-hint">
-                Selecciona las categorías a las que pertenece
-                el producto. La categoría principal permanecerá
-                marcada automáticamente.
+                {translate("Selecciona las categorías a las que pertenece el producto. La categoría principal permanecerá marcada automáticamente.")}
               </p>
 
               <div className="product-category-options">
@@ -670,14 +669,14 @@ export default function AdminProducts() {
                       />
 
                       <span>
-                        {categoria.nombre}
+                        {translate(categoria.nombre)}
 
                         {esPrincipal && (
-                          <small> (principal)</small>
+                          <small> {translate("(principal)")}</small>
                         )}
 
                         {!categoria.activo && (
-                          <small> (inactiva)</small>
+                          <small> {translate("(inactiva)")}</small>
                         )}
                       </span>
                     </label>
@@ -698,12 +697,12 @@ export default function AdminProducts() {
                 }
                 disabled={guardando}
               />
-              Activo
+              {translate("Activo")}
             </label>
 
             {error && (
               <div className="inline-error" role="alert">
-                {error}
+                {translate(error)}
               </div>
             )}
 
@@ -713,10 +712,10 @@ export default function AdminProducts() {
                 disabled={guardando}
               >
                 {guardando
-                  ? "Guardando..."
+                  ? translate("Guardando...")
                   : editing
-                    ? "Guardar cambios"
-                    : "Crear producto"}
+                    ? translate("Guardar cambios")
+                    : translate("Crear producto")}
               </button>
 
               {editing && (
@@ -726,7 +725,7 @@ export default function AdminProducts() {
                   onClick={reset}
                   disabled={guardando}
                 >
-                  Cancelar
+                  {translate("Cancelar")}
                 </button>
               )}
             </div>
@@ -735,26 +734,26 @@ export default function AdminProducts() {
 
         <div className="panel grow">
           <div className="panel-head">
-            <h2>Catálogo completo</h2>
+            <h2>{translate("Catálogo completo")}</h2>
 
             <span>
-              {productosFiltrados.length} de {productos.length} productos
+              {productosFiltrados.length} {translate("de")} {productos.length} {translate("productos")}
             </span>
           </div>
 
           <div className="admin-filters">
             <label className="admin-filter-search">
-              Buscar producto
+              {translate("Buscar producto")}
               <input
                 type="search"
-                placeholder="Nombre, descripción o ID"
+                placeholder={translate("Nombre, descripción o ID")}
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
               />
             </label>
 
             <label>
-              Categoría
+              {translate("Categoría")}
               <select
                 value={filtroCategoria}
                 onChange={(e) =>
@@ -762,7 +761,7 @@ export default function AdminProducts() {
                 }
               >
                 <option value="">
-                  Todas las categorías
+                  {translate("Todas las categorías")}
                 </option>
 
                 {categorias.map((categoria) => (
@@ -770,28 +769,28 @@ export default function AdminProducts() {
                     key={categoria.id}
                     value={categoria.id}
                   >
-                    {categoria.nombre}
+                    {translate(categoria.nombre)}
                   </option>
                 ))}
               </select>
             </label>
 
             <label>
-              Estado
+              {translate("Estado")}
               <select
                 value={filtroEstado}
                 onChange={(e) =>
                   setFiltroEstado(e.target.value)
                 }
               >
-                <option value="todos">Todos</option>
-                <option value="activos">Activos</option>
-                <option value="inactivos">Inactivos</option>
+                <option value="todos">{translate("Todos")}</option>
+                <option value="activos">{translate("Activos")}</option>
+                <option value="inactivos">{translate("Inactivos")}</option>
               </select>
             </label>
 
             <label>
-              Inventario
+              {translate("Inventario")}
               <select
                 value={filtroStock}
                 onChange={(e) =>
@@ -799,16 +798,16 @@ export default function AdminProducts() {
                 }
               >
                 <option value="todos">
-                  Todo el inventario
+                  {translate("Todo el inventario")}
                 </option>
                 <option value="disponibles">
-                  Con existencias
+                  {translate("Con existencias")}
                 </option>
                 <option value="bajo">
-                  Stock bajo (1 a 5)
+                  {translate("Stock bajo (1 a 5)")}
                 </option>
                 <option value="agotados">
-                  Agotados
+                  {translate("Agotados")}
                 </option>
               </select>
             </label>
@@ -818,7 +817,7 @@ export default function AdminProducts() {
               className="ghost"
               onClick={limpiarFiltros}
             >
-              Limpiar filtros
+              {translate("Limpiar filtros")}
             </button>
           </div>
 
@@ -826,11 +825,11 @@ export default function AdminProducts() {
             <table>
               <thead>
                 <tr>
-                  <th>Producto</th>
-                  <th>Categorías</th>
-                  <th>Precio</th>
+                  <th>{translate("Producto")}</th>
+                  <th>{translate("Categorías")}</th>
+                  <th>{translate("Precio")}</th>
                   <th>Stock</th>
-                  <th>Estado</th>
+                  <th>{translate("Estado")}</th>
                   <th></th>
                 </tr>
               </thead>
@@ -843,7 +842,7 @@ export default function AdminProducts() {
                   return (
                     <tr key={product.id}>
                       <td>
-                        <strong>{product.nombre}</strong>
+                        <strong>{translate(product.nombre)}</strong>
                       </td>
 
                       <td>
@@ -854,12 +853,12 @@ export default function AdminProducts() {
                                 className="pill"
                                 key={categoria.id}
                               >
-                                {categoria.nombre}
+                                {translate(categoria.nombre)}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          "Sin categoría"
+                          translate("Sin categoría")
                         )}
                       </td>
 
@@ -886,7 +885,7 @@ export default function AdminProducts() {
                           onClick={() => edit(product)}
                           disabled={guardando}
                         >
-                          Editar
+                          {translate("Editar")}
                         </button>
 
                         {product.activo && (
@@ -896,7 +895,7 @@ export default function AdminProducts() {
                             onClick={() => remove(product.id)}
                             disabled={guardando}
                           >
-                            Desactivar
+                            {translate("Desactivar")}
                           </button>
                         )}
                       </td>
@@ -910,7 +909,7 @@ export default function AdminProducts() {
                       colSpan={6}
                       className="admin-filter-empty"
                     >
-                      No se encontraron productos con esos filtros.
+                      {translate("No se encontraron productos con esos filtros.")}
                     </td>
                   </tr>
                 )}

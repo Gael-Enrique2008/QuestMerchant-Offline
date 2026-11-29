@@ -1,3 +1,5 @@
+import LanguageSelector from "./LanguageSelector"
+import { translate } from "../lib/i18n"
 import { useState } from "react"
 import { mutateGraphQL } from "../lib/apollo"
 import { M_LOGIN, M_REGISTRAR_USUARIO } from "../lib/queries"
@@ -23,7 +25,7 @@ export default function AuthForm({ mode = "login", onSuccess }) {
         setError("")
 
         if (isRegister && password !== confirmPassword) {
-            setError("Las contraseñas no coinciden")
+            setError(translate("Las contraseñas no coinciden"))
             return
         }
 
@@ -70,26 +72,27 @@ export default function AuthForm({ mode = "login", onSuccess }) {
     return (
         <form className="auth-form" onSubmit={submit}>
             <div className="auth-heading">
-            <h1>{isRegister ? "Crear cuenta" : "Iniciar sesión"}</h1>
+            <LanguageSelector />
+            <h1>{isRegister ? translate("Crear cuenta") : translate("Iniciar sesión")}</h1>
             <p>
                 {isRegister
-                ? "Crea tu cuenta y comienza tu próxima aventura."
-                : "Continúa tu aventura en Quest Merchant."}
+                ? translate("Crea tu cuenta y comienza tu próxima aventura.")
+                : translate("Continúa tu aventura en Quest Merchant.")}
             </p>
             </div>
 
             {isRegister && (
             <Input
-                label="Nombre"
+                label={translate("Nombre")}
                 required
                 value={nombre}
                 onChange={setNombre}
-                placeholder="Tu nombre"
+                placeholder={translate("Tu nombre")}
             />
             )}
 
             <Input
-                label="Correo"
+                label={translate("Correo")}
                 required
                 type="email"
                 value={email}
@@ -98,7 +101,7 @@ export default function AuthForm({ mode = "login", onSuccess }) {
             />
 
             <Input
-                label="Contraseña"
+                label={translate("Contraseña")}
                 required
                 type={showPassword ? "text" : "password"}
                 value={password}
@@ -114,14 +117,14 @@ export default function AuthForm({ mode = "login", onSuccess }) {
                         onClick={() => setShowPassword(!showPassword)}
                         aria-label={
                             showPassword
-                            ? "Ocultar contraseña"
-                            : "Mostrar contraseña"
+                            ? translate("Ocultar contraseña")
+                            : translate("Mostrar contraseña")
                         }
                         aria-pressed={showPassword}
                         title={
                             showPassword
-                            ? "Ocultar contraseña"
-                            : "Mostrar contraseña"
+                            ? translate("Ocultar contraseña")
+                            : translate("Mostrar contraseña")
                         }
                     >
                         {showPassword ? <EyeOff /> : <Eye />}
@@ -132,7 +135,7 @@ export default function AuthForm({ mode = "login", onSuccess }) {
             
             {isRegister && (
                 <Input
-                    label="Confirmar contraseña"
+                    label={translate("Confirmar contraseña")}
                     required
                     type={showConfirmPassword ? "text" : "password"}
                     value={confirmPassword}
@@ -148,8 +151,8 @@ export default function AuthForm({ mode = "login", onSuccess }) {
                         }
                         aria-label={
                         showConfirmPassword
-                            ? "Ocultar contraseña"
-                            : "Mostrar contraseña"
+                            ? translate("Ocultar contraseña")
+                            : translate("Mostrar contraseña")
                         }           
                         aria-pressed={showConfirmPassword}
                     >
@@ -158,7 +161,7 @@ export default function AuthForm({ mode = "login", onSuccess }) {
                     }
                     error={
                     confirmPassword && password !== confirmPassword
-                        ? "Las contraseñas no coinciden"
+                        ? translate("Las contraseñas no coinciden")
                         : false
                     }
                     success={
@@ -168,14 +171,14 @@ export default function AuthForm({ mode = "login", onSuccess }) {
                 />
             )}
 
-            {error && <div className="inline-error">{error}</div>}
+            {error && <div className="inline-error">{translate(error)}</div>}
 
             <button className="auth-submit" disabled={loading}>
             {loading
-                ? "Procesando..."
+                ? translate("Procesando...")
                 : isRegister
-                ? "Crear cuenta"
-                : "Iniciar sesión"}
+                ? translate("Crear cuenta")
+                : translate("Iniciar sesión")}
             </button>
         </form>
     )

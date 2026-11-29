@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import { useState } from "react"
 import ClientShell from "../../components/ClientShell"
 import PayPalButtons from "../../components/PayPalButtons"
@@ -67,12 +68,12 @@ export default function Checkout() {
     setError("")
 
     if (!usuario?.id) {
-      setError("Debes iniciar sesión para crear un pedido")
+      setError(translate("Debes iniciar sesión para crear un pedido"))
       return
     }
 
     if (!selectedItems.length) {
-      setError("Selecciona al menos un producto en tu carrito")
+      setError(translate("Selecciona al menos un producto en tu carrito"))
       return
     }
 
@@ -85,38 +86,38 @@ export default function Checkout() {
     const cp = form.codigoPostal.trim()
 
     if (nombre.length < 3) {
-      setError("Ingresa un nombre válido")
+      setError(translate("Ingresa un nombre válido"))
       return
     }
 
     if (calle.length < 3) {
-      setError("Ingresa una calle válida")
+      setError(translate("Ingresa una calle válida"))
       return
     }
 
     if (!numeroExterior) {
-      setError("Ingresa un número exterior")
+      setError(translate("Ingresa un número exterior"))
       return
     }
 
     if (colonia.length < 3) {
-      setError("Ingresa una colonia válida")
+      setError(translate("Ingresa una colonia válida"))
       return
     }
 
     if (ciudad.length < 2) {
-      setError("Ingresa una ciudad válida")
+      setError(translate("Ingresa una ciudad válida"))
       return
     }
 
     if (estado.length < 2) {
-      setError("Ingresa un estado válido")
+      setError(translate("Ingresa un estado válido"))
       return
     }
 
     if (!/^\d{5}$/.test(cp)) {
       setError(
-        "El código postal debe contener exactamente 5 números"
+        translate("El código postal debe contener exactamente 5 números")
       )
       return
     }
@@ -156,7 +157,7 @@ export default function Checkout() {
 
       if (!pedidoCreado?.id) {
         throw new Error(
-          "No se recibió la información del pedido"
+          translate("No se recibió la información del pedido")
         )
       }
 
@@ -164,7 +165,7 @@ export default function Checkout() {
       clearSelected(usuario.id)
     } catch (err) {
       setError(
-        err.message || "No se pudo registrar el pedido"
+        err.message || translate("No se pudo registrar el pedido")
       )
     } finally {
       setLoading(false)
@@ -179,7 +180,7 @@ export default function Checkout() {
     >
       <div className="section-heading">
         <div>
-          <span className="eyebrow">FINALIZAR</span>
+          <span className="eyebrow">{translate("FINALIZAR")}</span>
           <h1>Checkout</h1>
         </div>
       </div>
@@ -188,8 +189,8 @@ export default function Checkout() {
         <div className="success-card">
           <span className="eyebrow">
             {order.status === "PAGADO"
-              ? "PAGO CONFIRMADO"
-              : "PEDIDO CREADO"}
+              ? translate("PAGO CONFIRMADO")
+              : translate("PEDIDO CREADO")}
           </span>
 
           <h2>{order.numeroPedido}</h2>
@@ -207,12 +208,11 @@ export default function Checkout() {
           {order.pago?.proveedor === "MERCADO_PAGO" ? (
             order.status === "PAGADO" ? (
               <div className="notice-card" role="status">
-                Tu pago con Mercado Pago fue confirmado
-                correctamente. ¡Gracias por tu compra!
+                {translate("Tu pago con Mercado Pago fue confirmado correctamente. ¡Gracias por tu compra!")}
               </div>
             ) : (
               <div className="form-card">
-                <h3>¿Cómo deseas pagar?</h3>
+                <h3>{translate("¿Cómo deseas pagar?")}</h3>
 
                 <div className="payment-options">
                   <label
@@ -229,8 +229,8 @@ export default function Checkout() {
                       onChange={() => setModoMercadoPago("tarjeta")}
                     />
 
-                    Tarjeta de crédito o débito
-                    <span>Pago dentro de Quest Merchant</span>
+                    {translate("Tarjeta de crédito o débito")}
+                    <span>{translate("Pago dentro de Quest Merchant")}</span>
                   </label>
 
                   <label
@@ -247,8 +247,8 @@ export default function Checkout() {
                       onChange={() => setModoMercadoPago("link")}
                     />
 
-                    Link de Mercado Pago
-                    <span>Más opciones de pago disponibles</span>
+                    {translate("Link de Mercado Pago")}
+                    <span>{translate("Más opciones de pago disponibles")}</span>
                   </label>
                 </div>
 
@@ -267,15 +267,12 @@ export default function Checkout() {
           ) : order.pago?.proveedor === "PAYPAL" ? (
             order.status === "PAGADO" ? (
               <div className="notice-card" role="status">
-                Tu pago con PayPal fue confirmado
-                correctamente. ¡Gracias por tu compra!
+                {translate("Tu pago con PayPal fue confirmado correctamente. ¡Gracias por tu compra!")}
               </div>
             ) : (
               <>
                 <p>
-                  Tu pedido está registrado y pendiente de
-                  pago. Continúa con PayPal para completar
-                  la compra.
+                  {translate("Tu pedido está registrado y pendiente de pago. Continúa con PayPal para completar la compra.")}
                 </p>
 
                 <PayPalButtons
@@ -285,30 +282,29 @@ export default function Checkout() {
               </>
             )
           ) : (
-            <p>Método de pago no disponible.</p>
+            <p>{translate("Método de pago no disponible.")}</p>
           )}
 
           <p>
-            Puedes consultar el estado de tu compra
-            en Mis pedidos.
+            {translate("Puedes consultar el estado de tu compra en Mis pedidos.")}
           </p>
 
           <button
             type="button"
             onClick={() => navigate("/pedidos")}
           >
-            Ver mis pedidos
+            {translate("Ver mis pedidos")}
           </button>
         </div>
       ) : !selectedItems.length ? (
         <div className="state-card">
-          No hay productos seleccionados para comprar.
+          {translate("No hay productos seleccionados para comprar.")}
 
           <button
             type="button"
             onClick={() => navigate("/carrito")}
           >
-            Volver al carrito
+            {translate("Volver al carrito")}
           </button>
         </div>
       ) : (
@@ -317,11 +313,11 @@ export default function Checkout() {
             className="form-card"
             onSubmit={submit}
           >
-            <h2>Datos de entrega</h2>
+            <h2>{translate("Datos de entrega")}</h2>
 
             <div className="form-grid">
               <label className="full">
-                Nombre del receptor
+                {translate("Nombre del receptor")}
                 <input
                   required
                   name="nombreReceptor"
@@ -331,7 +327,7 @@ export default function Checkout() {
               </label>
 
               <label>
-                Calle
+                {translate("Calle")}
                 <input
                   required
                   name="calle"
@@ -341,7 +337,7 @@ export default function Checkout() {
               </label>
 
               <label>
-                Número exterior
+                {translate("Número exterior")}
                 <input
                   required
                   name="numeroExterior"
@@ -351,7 +347,7 @@ export default function Checkout() {
               </label>
 
               <label>
-                Número interior
+                {translate("Número interior")}
                 <input
                   name="numeroInterior"
                   value={form.numeroInterior}
@@ -360,7 +356,7 @@ export default function Checkout() {
               </label>
 
               <label>
-                Colonia
+                {translate("Colonia")}
                 <input
                   required
                   name="colonia"
@@ -370,7 +366,7 @@ export default function Checkout() {
               </label>
 
               <label>
-                Ciudad
+                {translate("Ciudad")}
                 <input
                   required
                   name="ciudad"
@@ -380,7 +376,7 @@ export default function Checkout() {
               </label>
 
               <label>
-                Estado
+                {translate("Estado")}
                 <input
                   required
                   name="estado"
@@ -390,7 +386,7 @@ export default function Checkout() {
               </label>
 
               <label>
-                Código postal
+                {translate("Código postal")}
                 <input
                   required
                   name="codigoPostal"
@@ -402,7 +398,7 @@ export default function Checkout() {
               </label>
 
               <label className="full">
-                Referencias
+                {translate("Referencias")}
                 <textarea
                   name="referencias"
                   value={form.referencias}
@@ -411,7 +407,7 @@ export default function Checkout() {
               </label>
 
               <label className="full">
-                Notas
+                {translate("Notas")}
                 <textarea
                   name="notas"
                   value={form.notas}
@@ -420,7 +416,7 @@ export default function Checkout() {
               </label>
             </div>
 
-            <h2>Método de pago</h2>
+            <h2>{translate("Método de pago")}</h2>
 
             <div className="payment-options">
               <label
@@ -442,7 +438,7 @@ export default function Checkout() {
                 />
 
                 Mercado Pago
-                <span>Tarjeta de crédito o débito</span>
+                <span>{translate("Tarjeta de crédito o débito")}</span>
               </label>
 
               <label
@@ -464,7 +460,7 @@ export default function Checkout() {
                 />
 
                 PayPal
-                <span>Pago seguro con PayPal</span>
+                <span>{translate("Pago seguro con PayPal")}</span>
               </label>
             </div>
 
@@ -473,7 +469,7 @@ export default function Checkout() {
                 className="inline-error"
                 role="alert"
               >
-                {error}
+                {translate(error)}
               </div>
             )}
 
@@ -482,8 +478,8 @@ export default function Checkout() {
               disabled={loading}
             >
               {loading
-                ? "Registrando..."
-                : "Crear pedido"}
+                ? translate("Registrando...")
+                : translate("Crear pedido")}
             </button>
           </form>
 
@@ -496,7 +492,7 @@ export default function Checkout() {
                 key={item.producto.id}
               >
                 <span>
-                  {item.cantidad} × {item.producto.nombre}
+                  {item.cantidad} × {translate(item.producto.nombre)}
                 </span>
 
                 <strong>

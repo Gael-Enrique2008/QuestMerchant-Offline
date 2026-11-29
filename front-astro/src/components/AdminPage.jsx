@@ -42,7 +42,7 @@ export default function AdminPage({ page }) {
                 logout()
                 navigate("/")
             }}
-            route={window.location.pathname}
+            route={window.location.pathname.replace(/^\/en(?=\/|$)/, "")}
         >
             {content}
         </AdminShell>

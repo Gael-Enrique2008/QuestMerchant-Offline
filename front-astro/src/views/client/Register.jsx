@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import AuthForm from "../../components/AuthForm"
 import { navigate } from "../../lib/navigate"
 
@@ -11,13 +12,13 @@ export default function Register() {
         />
 
         <div className="auth-switch">
-          <span>¿Ya tienes cuenta?</span>
+          <span>{translate("¿Ya tienes cuenta?")}</span>
 
           <button
             className="ghost"
             onClick={() => navigate("/login")}
           >
-            Iniciar sesión
+            {translate("Iniciar sesión")}
           </button>
         </div>
       </div>

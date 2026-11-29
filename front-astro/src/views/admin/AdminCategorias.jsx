@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import { useState } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
 import { mutateGraphQL } from "../../lib/apollo"
@@ -41,7 +42,7 @@ export default function AdminCategories() {
   }
 
   const remove = async (id) => {
-    if (!window.confirm("¿Desactivar esta categoría?")) return
+    if (!window.confirm(translate("¿Desactivar esta categoría?"))) return
     try {
       await mutateGraphQL(M_ELIMINAR_CATEGORIA, { id })
       api.reload()
@@ -51,34 +52,34 @@ export default function AdminCategories() {
   }
 
   if (api.loading) {
-  return <TableSkeleton rows={6} columns={4} title="Categorías" />
+  return <TableSkeleton rows={6} columns={4} title={translate("Categorías")} />
   }
   if (api.error) return <ErrorBox message={api.error} retry={api.reload} />
 
   return (
     <>
-      <div className="admin-title"><div><span className="eyebrow">ORGANIZACIÓN</span><h1>Categorías</h1></div></div>
+      <div className="admin-title"><div><span className="eyebrow">{translate("ORGANIZACIÓN")}</span><h1>{translate("Categorías")}</h1></div></div>
       <div className="admin-two-col narrow-left">
         <div className="panel">
-          <div className="panel-head"><h2>{editing ? "Editar categoría" : "Nueva categoría"}</h2></div>
+          <div className="panel-head"><h2>{editing ? translate("Editar categoría") : translate("Nueva categoría")}</h2></div>
           <form className="compact-form" onSubmit={submit}>
-            <label>Nombre<input value={name} onChange={(e) => setName(e.target.value)} required /></label>
-            <label className="checkbox"><input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} />Activa</label>
-            {error && <div className="inline-error">{error}</div>}
-            <div className="button-row"><button>{editing ? "Guardar" : "Crear"}</button>{editing && <button type="button" className="ghost" onClick={() => { setEditing(null); setName(""); setActive(true) }}>Cancelar</button>}</div>
+            <label>{translate("Nombre")}<input value={name} onChange={(e) => setName(e.target.value)} required /></label>
+            <label className="checkbox"><input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} />{translate("Activa")}</label>
+            {error && <div className="inline-error">{translate(error)}</div>}
+            <div className="button-row"><button>{editing ? translate("Guardar") : "Crear"}</button>{editing && <button type="button" className="ghost" onClick={() => { setEditing(null); setName(""); setActive(true) }}>{translate("Cancelar")}</button>}</div>
           </form>
         </div>
         <div className="panel grow">
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Categoría</th><th>Productos</th><th>Estado</th><th></th></tr></thead>
+              <thead><tr><th>{translate("Categoría")}</th><th>{translate("Productos")}</th><th>{translate("Estado")}</th><th></th></tr></thead>
               <tbody>
                 {api.data.categorias.map((category) => (
                   <tr key={category.id}>
-                    <td><strong>{category.nombre}</strong></td>
+                    <td><strong>{translate(category.nombre)}</strong></td>
                     <td>{category.productos.length}</td>
                     <td><Status value={category.activo ? "ACTIVA" : "INACTIVA"} /></td>
-                    <td className="table-actions"><button className="ghost" onClick={() => edit(category)}>Editar</button>{category.activo && <button className="danger" onClick={() => remove(category.id)}>Desactivar</button>}</td>
+                    <td className="table-actions"><button className="ghost" onClick={() => edit(category)}>{translate("Editar")}</button>{category.activo && <button className="danger" onClick={() => remove(category.id)}>{translate("Desactivar")}</button>}</td>
                   </tr>
                 ))}
               </tbody>

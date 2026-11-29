@@ -1,3 +1,4 @@
+import { translate } from "../lib/i18n"
 import { useEffect, useId, useRef, useState } from "react"
 import { mutateGraphQL } from "../lib/apollo"
 import { M_COBRAR_TARJETA_MP, M_CONSULTAR_PAGO_MP } from "../lib/queries"
@@ -22,7 +23,7 @@ function cargarSDK() {
         } else {
           script.remove()
           reject(
-            new Error("No se pudo inicializar Mercado Pago")
+            new Error(translate("No se pudo inicializar Mercado Pago"))
           )
         }
       }
@@ -30,7 +31,7 @@ function cargarSDK() {
       script.onerror = () => {
         script.remove()
         reject(
-          new Error("No se pudo cargar Mercado Pago")
+          new Error(translate("No se pudo cargar Mercado Pago"))
         )
       }
 
@@ -105,7 +106,7 @@ export default function MercadoPagoCard({
         if (!cancelado) {
           setError(
             err.message ||
-            "No se pudo consultar el pedido"
+            translate("No se pudo consultar el pedido")
           )
         }
       } finally {
@@ -227,7 +228,7 @@ export default function MercadoPagoCard({
                 } catch (err) {
                    if (cancelado) return
                     setError(
-                      err.message || "No se pudo confirmar el pago"
+                      err.message || translate("No se pudo confirmar el pago")
                     )
 
                     try {
@@ -321,7 +322,7 @@ export default function MercadoPagoCard({
     } catch (err) {
       setError(
         err.message ||
-        "No se pudo consultar el estado del pago"
+        translate("No se pudo consultar el estado del pago")
       )
     } finally {
       ocupado.current = false
@@ -332,11 +333,11 @@ export default function MercadoPagoCard({
   if (!publicKey) {
     return (
       <div className="inline-error" role="alert">
-        Falta configurar
+        {translate("Falta configurar")}
         {" "}
         PUBLIC_MERCADOPAGO_PUBLIC_KEY
         {" "}
-        en el frontend.
+        {translate("en el frontend.")}
       </div>
     )
   }
@@ -344,30 +345,29 @@ export default function MercadoPagoCard({
   return (
     <section
       className="embedded-payment"
-      aria-label="Pago con tarjeta"
+      aria-label={translate("Pago con tarjeta")}
     >
-      <h3>Tarjeta de crédito o débito</h3>
+      <h3>{translate("Tarjeta de crédito o débito")}</h3>
 
       <p>
-        Completa el pago aquí. Mercado Pago protege
-        los datos de tu tarjeta.
+        {translate("Completa el pago aquí. Mercado Pago protege los datos de tu tarjeta.")}
       </p>
 
       {resultado?.mensaje && (
         <div className="notice-card" role="status">
-          {resultado.mensaje}
+          {translate(resultado.mensaje)}
         </div>
       )}
 
       {error && (
         <div className="inline-error" role="alert">
-          {error}
+          {translate(error)}
         </div>
       )}
 
       {consultando && (
         <p role="status">
-          Consultando el estado del pago...
+          {translate("Consultando el estado del pago...")}
         </p>
       )}
 
@@ -377,7 +377,7 @@ export default function MercadoPagoCard({
           aria-busy={procesando}
         >
           {!listo && (
-            <p>Cargando formulario seguro...</p>
+            <p>{translate("Cargando formulario seguro...")}</p>
           )}
 
           <div id={containerId} />
@@ -394,7 +394,7 @@ export default function MercadoPagoCard({
                 zIndex: 5
               }}
             >
-              <strong>Verificando el pago...</strong>
+              <strong>{translate("Verificando el pago...")}</strong>
             </div>
           )}
         </div>
@@ -407,7 +407,7 @@ export default function MercadoPagoCard({
           onClick={verificarEstado}
           disabled={consultando || procesando}
         >
-          Verificar estado del pago
+          {translate("Verificar estado del pago")}
         </button>
       )}
     </section>

@@ -1,9 +1,8 @@
-import { t, translate as staticTranslate } from "../lib/i18n"
+import { t, translate, isEnglish } from "../lib/i18n"
 import { TiltCard } from "@/components/motion/tilt-card"
 
 export default function ProductCard({
   product,
-  translate = staticTranslate,
   onOpen,
   onToggleFavorito,
   procesandoFavorito = false
@@ -18,7 +17,7 @@ export default function ProductCard({
         <button
           type="button"
           className="product-card-open"
-          aria-label={`${t("Ver detalles de", "View details of")} ${translate(product.nombre)}`}
+          aria-label={`${translate("Ver detalles de")} ${translate(product.nombre)}`}
           onClick={() => onOpen(product.id)}
         />
 
@@ -33,13 +32,13 @@ export default function ProductCard({
             aria-pressed={Boolean(product.esFavorito)}
             aria-label={
               product.esFavorito
-                ? `${t("Quitar", "Remove")} ${translate(product.nombre)} ${t("de favoritos", "from favorites")}`
-                : `${t("Agregar", "Add")} ${translate(product.nombre)} ${t("a favoritos", "to favorites")}`
+                ? `${translate("Quitar")} ${translate(product.nombre)} ${translate("de favoritos")}`
+                : `${translate("Agregar")} ${translate(product.nombre)} ${translate("a favoritos")}`
             }
             title={
               product.esFavorito
-                ? t('Quitar de Me gusta', 'Remove from favorites')
-                : t('Agregar a Me gusta', 'Add to favorites')
+                ? translate("Quitar de Me gusta")
+                : translate("Agregar a Me gusta")
             }
           >
             {product.esFavorito ? "♥" : "♡"}
@@ -53,7 +52,7 @@ export default function ProductCard({
 
         <div className="product-meta">
           <span className="pill">
-            {translate(product.categoria?.nombre) || t('Producto', 'Product')}
+            {translate(product.categoria?.nombre) || translate("Producto")}
           </span>
 
           <span className={product.stock <= 5 ? "stock low" : "stock"}>
@@ -64,7 +63,7 @@ export default function ProductCard({
         <h3>{translate(product.nombre)}</h3>
 
         <p>
-          {translate(product.descripcion) || t('Producto de Quest Merchant', 'Quest Merchant product')}
+          {translate(product.descripcion) || translate("Producto de Quest Merchant")}
         </p>
 
         <div className="product-footer">

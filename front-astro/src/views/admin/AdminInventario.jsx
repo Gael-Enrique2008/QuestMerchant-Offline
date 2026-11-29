@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import { useEffect, useState } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
 import { mutateGraphQL } from "../../lib/apollo"
@@ -75,7 +76,7 @@ export default function AdminInventory() {
       !Number.isInteger(stock) ||
       stock < 0
     ) {
-      setMessage("Ingresa un stock válido")
+      setMessage(translate("Ingresa un stock válido"))
       return
     }
 
@@ -91,7 +92,7 @@ export default function AdminInventory() {
       )
 
       setMessage(
-        `Stock de ${product.nombre} actualizado a ${stock} unidades`
+        `${translate("Stock de")} ${translate(product.nombre)} ${translate("actualizado a")} ${stock} ${translate("unidades")}`
       )
 
       await api.refresh()
@@ -99,7 +100,7 @@ export default function AdminInventory() {
     } catch (err) {
       setMessage(
         err.message ||
-        "No se pudo actualizar el stock"
+        translate("No se pudo actualizar el stock")
       )
     } finally {
       setSavingId(null)
@@ -111,7 +112,7 @@ export default function AdminInventory() {
       <TableSkeleton
         rows={8}
         columns={6}
-        title="Inventario"
+        title={translate("Inventario")}
       />
     )
   }
@@ -137,21 +138,21 @@ export default function AdminInventory() {
     <>
       {message && (
         <div className="toast" role="status">
-          {message}
+          {translate(message)}
         </div>
       )}
 
       <div className="admin-title">
         <div>
           <span className="eyebrow">
-            EXISTENCIAS
+            {translate("EXISTENCIAS")}
           </span>
 
-          <h1>Inventario</h1>
+          <h1>{translate("Inventario")}</h1>
         </div>
 
         <span>
-          {stockBajo} con stock bajo
+          {stockBajo} {translate("con stock bajo")}
         </span>
       </div>
 
@@ -160,12 +161,12 @@ export default function AdminInventory() {
           <table>
             <thead>
               <tr>
-                <th>Producto</th>
-                <th>Categoría</th>
-                <th>Stock disponible</th>
-                <th>Estado</th>
-                <th>Reponer hasta</th>
-                <th>Acciones</th>
+                <th>{translate("Producto")}</th>
+                <th>{translate("Categoría")}</th>
+                <th>{translate("Stock disponible")}</th>
+                <th>{translate("Estado")}</th>
+                <th>{translate("Reponer hasta")}</th>
+                <th>{translate("Acciones")}</th>
               </tr>
             </thead>
 
@@ -182,13 +183,13 @@ export default function AdminInventory() {
 
                     <td>
                       <strong>
-                        {product.nombre}
+                        {translate(product.nombre)}
                       </strong>
                     </td>
 
                     <td>
                       {product.categoria?.nombre ||
-                        "Sin categoría"}
+                        translate("Sin categoría")}
                     </td>
 
                     {/* STOCK REAL */}
@@ -229,7 +230,7 @@ export default function AdminInventory() {
                           )
                         }
                         aria-label={
-                          `Nuevo stock de ${product.nombre}`
+                          `${translate("Nuevo stock de")} ${translate(product.nombre)}`
                         }
                       />
                     </td>
@@ -244,8 +245,8 @@ export default function AdminInventory() {
                         }
                       >
                         {savingId === product.id
-                          ? "Guardando..."
-                          : "Guardar"}
+                          ? translate("Guardando...")
+                          : translate("Guardar")}
                       </button>
                     </td>
 
@@ -256,7 +257,7 @@ export default function AdminInventory() {
               {activos.length === 0 && (
                 <tr>
                   <td colSpan={6}>
-                    No hay productos activos.
+                    {translate("No hay productos activos.")}
                   </td>
                 </tr>
               )}

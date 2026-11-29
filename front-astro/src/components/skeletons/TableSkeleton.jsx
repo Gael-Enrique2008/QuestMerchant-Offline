@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import Skeleton from "./Skeleton";
 
 export default function TableSkeleton({
@@ -13,7 +14,7 @@ export default function TableSkeleton({
     <div
       className="skeleton-table"
       role="status"
-      aria-label="Cargando información de la tabla"
+      aria-label={translate("Cargando información de la tabla")}
       aria-busy="true"
     >
       {title && (

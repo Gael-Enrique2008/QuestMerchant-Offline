@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 
 import { lazy, Suspense, useEffect, useRef, useState } from "react"
 import ClientShell from "../../components/ClientShell"
@@ -93,7 +94,7 @@ export default function Orders() {
             error: true,
             texto:
               error.message ||
-              "El pago aún no pudo confirmarse."
+              translate("El pago aún no pudo confirmarse.")
           }
         }))
       } finally {
@@ -165,7 +166,7 @@ export default function Orders() {
         ...actual,
         [pedidoId]: {
           error: false,
-          texto: `Pago verificado. Estado del pedido: ${pedido.status}.`
+          texto: `${translate("Pago verificado. Estado del pedido:")} ${translate(pedido.status)}.`
         }
       }))
 
@@ -175,7 +176,7 @@ export default function Orders() {
         ...actual,
         [pedidoId]: {
           error: true,
-          texto: error.message || "No se pudo verificar el pago."
+          texto: error.message || translate("No se pudo verificar el pago.")
         }
       }))
     } finally {
@@ -203,7 +204,7 @@ export default function Orders() {
       const pedido = resultado?.sincronizarPagoPayPal
 
       if (!pedido) {
-        throw new Error("No se recibió la información del pedido")
+        throw new Error(translate("No se recibió la información del pedido"))
       }
 
       const confirmado = [
@@ -218,8 +219,8 @@ export default function Orders() {
         [pedidoId]: {
           error: false,
           texto: confirmado
-            ? "El pago con PayPal fue confirmado correctamente."
-            : "PayPal todavía no confirma el cobro. El pedido sigue pendiente."
+            ? translate("El pago con PayPal fue confirmado correctamente.")
+            : translate("PayPal todavía no confirma el cobro. El pedido sigue pendiente.")
         }
       }))
 
@@ -231,7 +232,7 @@ export default function Orders() {
           error: true,
           texto:
             error.message ||
-            "No se pudo consultar el pago con PayPal."
+            translate("No se pudo consultar el pago con PayPal.")
         }
       }))
     } finally {
@@ -250,7 +251,7 @@ export default function Orders() {
           <span className="eyebrow">
             {usuario?.nombre}
           </span>
-          <h1>Mis pedidos</h1>
+          <h1>{translate("Mis pedidos")}</h1>
         </div>
       </div>
 
@@ -269,7 +270,7 @@ export default function Orders() {
         !orders.error &&
         !orders.data?.misPedidos?.length && (
           <div className="state-card">
-            Todavía no tienes pedidos.
+            {translate("Todavía no tienes pedidos.")}
           </div>
         )}
 
@@ -311,7 +312,7 @@ export default function Orders() {
               {order.detalles.map((detail) => (
                 <div className="order-line" key={detail.id}>
                   <span>
-                    {detail.cantidad} × {detail.producto.nombre}
+                    {detail.cantidad} × {translate(detail.producto.nombre)}
                   </span>
 
                   <strong>
@@ -343,15 +344,14 @@ export default function Orders() {
                   className="form-card"
                   onSubmit={(event) => verificarPago(event, order.id)}
                 >
-                  <h3>¿Ya realizaste el pago?</h3>
+                  <h3>{translate("¿Ya realizaste el pago?")}</h3>
 
                   <p>
-                    Ingresa el número de operación que aparece
-                    en tu comprobante de Mercado Pago.
+                    {translate("Ingresa el número de operación que aparece en tu comprobante de Mercado Pago.")}
                   </p>
 
                   <label htmlFor={`operacion-${order.id}`}>
-                    Número de operación
+                    {translate("Número de operación")}
                   </label>
 
                   <input
@@ -359,7 +359,7 @@ export default function Orders() {
                     type="text"
                     inputMode="numeric"
                     pattern="[1-9][0-9]*"
-                    placeholder="Número del comprobante"
+                    placeholder={translate("Número del comprobante")}
                     value={operaciones[order.id] || ""}
                     onChange={(event) =>
                       cambiarOperacion(order.id, event.target.value)
@@ -374,19 +374,17 @@ export default function Orders() {
                   >
                     {verificando === order.id
                       ? "Verificando..."
-                      : "Verificar pago"}
+                      : translate("Verificar pago")}
                   </button>
                 </form>
               )}
 
               {puedeGestionarPayPal && (
                 <div className="form-card">
-                  <h3>Pago con PayPal</h3>
+                  <h3>{translate("Pago con PayPal")}</h3>
 
                   <p>
-                    Este pedido todavía está pendiente.
-                    Si ya autorizaste el pago, verifica su
-                    estado antes de intentar pagar nuevamente.
+                    {translate("Este pedido todavía está pendiente. Si ya autorizaste el pago, verifica su estado antes de intentar pagar nuevamente.")}
                   </p>
 
                   {puedeSincronizarPayPal && (
@@ -396,8 +394,8 @@ export default function Orders() {
                       disabled={verificando !== null}
                     >
                       {verificando === order.id
-                        ? "Verificando con PayPal..."
-                        : "Verificar pago con PayPal"}
+                        ? translate("Verificando con PayPal...")
+                        : translate("Verificar pago con PayPal")}
                     </button>
                   )}
 
@@ -412,13 +410,13 @@ export default function Orders() {
                       disabled={verificando !== null}
                     >
                       {paypalAbierto === order.id
-                        ? "Ocultar PayPal"
-                        : "Continuar con PayPal"}
+                        ? translate("Ocultar PayPal")
+                        : translate("Continuar con PayPal")}
                     </button>
                   )}
 
                   {paypalAbierto === order.id && !pagoAprobado && (
-                    <Suspense fallback={<p>Cargando PayPal...</p>}>
+                    <Suspense fallback={<p>{translate("Cargando PayPal...")}</p>}>
                       <PayPalButtons
                         pedidoId={order.id}
                         onSuccess={async () => {
@@ -449,7 +447,7 @@ export default function Orders() {
                   }
                   role={mensaje.error ? "alert" : "status"}
                 >
-                  {mensaje.texto}
+                  {translate(mensaje.texto)}
                 </div>
               )}
             </article>

@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import Skeleton from "./Skeleton";
 import TableSkeleton from "./TableSkeleton";
 
@@ -5,7 +6,7 @@ export default function DashboardSkeleton() {
   return (
     <div
       role="status"
-      aria-label="Cargando dashboard"
+      aria-label={translate("Cargando dashboard")}
       aria-busy="true"
     >
       <div className="admin-title">

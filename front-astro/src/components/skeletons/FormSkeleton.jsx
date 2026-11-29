@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import Skeleton from "./Skeleton";
 
 export default function FormSkeleton({
@@ -10,7 +11,7 @@ export default function FormSkeleton({
     <div
       className="form-card skeleton-form"
       role="status"
-      aria-label="Cargando formulario"
+      aria-label={translate("Cargando formulario")}
       aria-busy="true"
     >
       {title && (

@@ -1,3 +1,4 @@
+import { translate } from "../lib/i18n"
 
 import { useState } from "react"
 import { mutateGraphQL } from "../lib/apollo"
@@ -28,7 +29,7 @@ export default function MercadoPagoLink({ pedidoId }) {
 
       if (!url || !url.startsWith("https://")) {
         throw new Error(
-          "Mercado Pago no devolvió un enlace válido"
+          translate("Mercado Pago no devolvió un enlace válido")
         )
       }
 
@@ -37,7 +38,7 @@ export default function MercadoPagoLink({ pedidoId }) {
     } catch (err) {
       setError(
         err.message ||
-        "No fue posible generar el link de pago"
+        translate("No fue posible generar el link de pago")
       )
       setLoading(false)
     }
@@ -45,17 +46,15 @@ export default function MercadoPagoLink({ pedidoId }) {
 
   return (
     <section className="form-card">
-      <h3>Pago mediante enlace</h3>
+      <h3>{translate("Pago mediante enlace")}</h3>
 
       <p>
-        Paga de forma segura en Mercado Pago.
-        Podrás elegir entre los medios de pago
-        disponibles para tu compra.
+        {translate("Paga de forma segura en Mercado Pago. Podrás elegir entre los medios de pago disponibles para tu compra.")}
       </p>
 
       {error && (
         <div className="inline-error" role="alert">
-          {error}
+          {translate(error)}
         </div>
       )}
 
@@ -65,8 +64,8 @@ export default function MercadoPagoLink({ pedidoId }) {
         disabled={loading}
       >
         {loading
-          ? "Generando enlace..."
-          : "Ir a pagar con Mercado Pago"}
+          ? translate("Generando enlace...")
+          : translate("Ir a pagar con Mercado Pago")}
       </button>
     </section>
   )

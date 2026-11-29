@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 
 import { useEffect, useState } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
@@ -61,14 +62,14 @@ export default function AdminUsers({ currentAdmin }) {
 
       await api.reload()
     } catch (err) {
-      setError(err.message || "No se pudo actualizar el usuario.")
+      setError(err.message || translate("No se pudo actualizar el usuario."))
     } finally {
       setProcesando(null)
     }
   }
 
   if (api.loading && !api.data) {
-    return <TableSkeleton rows={8} columns={6} title="Usuarios" />
+    return <TableSkeleton rows={8} columns={6} title={translate("Usuarios")} />
   }
 
   if (api.error && !api.data) {
@@ -79,14 +80,14 @@ export default function AdminUsers({ currentAdmin }) {
     <>
       <div className="admin-title">
         <div>
-          <span className="eyebrow">ACCESO</span>
-          <h1>Usuarios</h1>
+          <span className="eyebrow">{translate("ACCESO")}</span>
+          <h1>{translate("Usuarios")}</h1>
         </div>
       </div>
 
       {error && (
         <div className="inline-error standalone">
-          {error}
+          {translate(error)}
         </div>
       )}
 
@@ -100,13 +101,13 @@ export default function AdminUsers({ currentAdmin }) {
         <div
           className="admin-users-filters"
           role="search"
-          aria-label="Buscar y filtrar usuarios"
+          aria-label={translate("Buscar y filtrar usuarios")}
         >
           <label>
-            Buscar usuario
+            {translate("Buscar usuario")}
             <input
               type="search"
-              placeholder="Nombre, correo o ID"
+              placeholder={translate("Nombre, correo o ID")}
               value={busqueda}
               onChange={(event) =>
                 setBusqueda(event.target.value)
@@ -115,30 +116,30 @@ export default function AdminUsers({ currentAdmin }) {
           </label>
 
           <label>
-            Rol
+            {translate("Rol")}
             <select
               value={filtroRol}
               onChange={(event) =>
                 setFiltroRol(event.target.value)
               }
             >
-              <option value="">Todos los roles</option>
-              <option value="CLIENTE">Clientes</option>
-              <option value="ADMIN">Administradores</option>
+              <option value="">{translate("Todos los roles")}</option>
+              <option value="CLIENTE">{translate("Clientes")}</option>
+              <option value="ADMIN">{translate("Administradores")}</option>
             </select>
           </label>
 
           <label>
-            Estado
+            {translate("Estado")}
             <select
               value={filtroEstado}
               onChange={(event) =>
                 setFiltroEstado(event.target.value)
               }
             >
-              <option value="todos">Todos los estados</option>
-              <option value="activos">Activos</option>
-              <option value="inactivos">Inactivos</option>
+              <option value="todos">{translate("Todos los estados")}</option>
+              <option value="activos">{translate("Activos")}</option>
+              <option value="inactivos">{translate("Inactivos")}</option>
             </select>
           </label>
 
@@ -147,7 +148,7 @@ export default function AdminUsers({ currentAdmin }) {
             className="ghost"
             onClick={limpiarFiltros}
           >
-            Limpiar filtros
+            {translate("Limpiar filtros")}
           </button>
         </div>
 
@@ -158,11 +159,11 @@ export default function AdminUsers({ currentAdmin }) {
         >
           {usuarios.length}{" "}
           {usuarios.length === 1
-            ? "usuario encontrado"
-            : "usuarios encontrados"}
+            ? translate("usuario encontrado")
+            : translate("usuarios encontrados")}
 
           {api.loading && (
-            <span> · Actualizando...</span>
+            <span> {translate("· Actualizando...")}</span>
           )}
         </div>
 
@@ -170,12 +171,12 @@ export default function AdminUsers({ currentAdmin }) {
           <table>
             <thead>
               <tr>
-                <th>Usuario</th>
-                <th>Correo</th>
-                <th>Pedidos</th>
-                <th>Rol</th>
-                <th>Estado</th>
-                <th>Acciones</th>
+                <th>{translate("Usuario")}</th>
+                <th>{translate("Correo")}</th>
+                <th>{translate("Pedidos")}</th>
+                <th>{translate("Rol")}</th>
+                <th>{translate("Estado")}</th>
+                <th>{translate("Acciones")}</th>
               </tr>
             </thead>
 
@@ -205,10 +206,10 @@ export default function AdminUsers({ currentAdmin }) {
                           })
                         }
                         disabled={esMiCuenta || bloqueado}
-                        aria-label={`Rol de ${user.nombre}`}
+                        aria-label={`${translate("Rol de")} ${user.nombre}`}
                       >
                         <option value="CLIENTE">
-                          CLIENTE
+                          {translate("CLIENTE")}
                         </option>
                         <option value="ADMIN">
                           ADMIN
@@ -241,7 +242,7 @@ export default function AdminUsers({ currentAdmin }) {
                           disabled={bloqueado}
                         >
                           {user.activo
-                            ? "Desactivar"
+                            ? translate("Desactivar")
                             : "Activar"}
                         </button>
                       )}
@@ -256,7 +257,7 @@ export default function AdminUsers({ currentAdmin }) {
                     colSpan={6}
                     className="admin-users-empty"
                   >
-                    No se encontraron usuarios con esos filtros.
+                    {translate("No se encontraron usuarios con esos filtros.")}
                   </td>
                 </tr>
               )}

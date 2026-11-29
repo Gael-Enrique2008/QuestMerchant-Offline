@@ -1,3 +1,4 @@
+import { translate } from "../lib/i18n"
 const items = [
   ["/admin", "Dashboard"],
   ["/admin/productos", "Productos"],
@@ -14,7 +15,11 @@ export default function AdminShell({ children, navigate, admin, logout, route })
     <div className="admin-shell">
       <aside className="admin-nav">
         <button className="admin-brand" onClick={() => navigate("/admin")}>Quest Merchant</button>
-        <span className="admin-kicker">PANEL ADMIN</span>
+        <select aria-label={translate("Idioma")} value={location.pathname.startsWith("/en") ? "en" : "es"} onChange={event => {
+          const path = location.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+          location.href = (event.target.value === "en" ? "/en" : "") + path + location.search;
+        }}><option value="es">ES</option><option value="en">EN</option></select>
+        <span className="admin-kicker">{translate("PANEL ADMIN")}</span>
         <nav>
           {items.map(([path, label]) => (
             <button
@@ -22,15 +27,15 @@ export default function AdminShell({ children, navigate, admin, logout, route })
               className={route === path ? "admin-link active" : "admin-link"}
               onClick={() => navigate(path)}
             >
-              {label}
+              {translate(label)}
             </button>
           ))}
         </nav>
         <div className="admin-profile">
           <strong>{admin?.nombre}</strong>
           <span>{admin?.email}</span>
-          <button className="ghost" onClick={() => navigate("/")}>Ver tienda</button>
-          <button className="danger" onClick={logout}>Cerrar sesión</button>
+          <button className="ghost" onClick={() => navigate("/")}>{translate("Ver tienda")}</button>
+          <button className="danger" onClick={logout}>{translate("Cerrar sesión")}</button>
         </div>
       </aside>
       <section className="admin-main">{children}</section>

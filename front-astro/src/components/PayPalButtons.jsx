@@ -1,3 +1,4 @@
+import { translate } from "../lib/i18n"
 import {
   useEffect,
   useRef,
@@ -85,9 +86,9 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
 
       setError(
         submitResponse.state === "canceled"
-          ? "Se canceló la autorización. Verifica el estado antes de continuar."
+          ? translate("Se canceló la autorización. Verifica el estado antes de continuar.")
           : submitResponse.data?.message ||
-            "PayPal no completó la autorización. Verifica el estado del pedido."
+            translate("PayPal no completó la autorización. Verifica el estado del pedido.")
       )
 
       return
@@ -100,7 +101,7 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
       setProcesando(false)
       setRequiereVerificacion(true)
       setError(
-        "No se recibió el identificador de la orden. Verifica el pago."
+        translate("No se recibió el identificador de la orden. Verifica el pago.")
       )
       return
     }
@@ -109,7 +110,7 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
       ocupado.current = true
       setProcesando(true)
       setError("")
-      setMensaje("Confirmando el cobro con PayPal...")
+      setMensaje(translate("Confirmando el cobro con PayPal..."))
 
       try {
         const resultado = await mutateGraphQL(
@@ -125,19 +126,19 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
 
         if (!pedido) {
           throw new Error(
-            "No se recibió la información del pedido"
+            translate("No se recibió la información del pedido")
           )
         }
 
         if (estadosPagados.includes(pedido.status)) {
           setPagado(true)
           setRequiereVerificacion(false)
-          setMensaje("Pago confirmado correctamente.")
+          setMensaje(translate("Pago confirmado correctamente."))
           onSuccessRef.current?.(pedido)
         } else {
           setRequiereVerificacion(true)
           setMensaje(
-            "PayPal todavía no confirma el cobro. Consulta el estado antes de volver a pagar."
+            translate("PayPal todavía no confirma el cobro. Consulta el estado antes de volver a pagar.")
           )
         }
       } catch (err) {
@@ -145,7 +146,7 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
         setRequiereVerificacion(true)
         setError(
           err.message ||
-          "No se pudo confirmar el cobro. Verifica su estado."
+          translate("No se pudo confirmar el cobro. Verifica su estado.")
         )
       } finally {
         ocupado.current = false
@@ -164,7 +165,7 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
     setRequiereVerificacion(true)
     setError(
       submitError.message ||
-      "No se pudo completar la autorización."
+      translate("No se pudo completar la autorización.")
     )
   }, [submitError])
 
@@ -180,14 +181,14 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
     }
 
     if (nombre.trim().length < 3) {
-      setError("Ingresa el nombre del titular")
+      setError(translate("Ingresa el nombre del titular"))
       return
     }
 
     ocupado.current = true
     setProcesando(true)
     setError("")
-    setMensaje("Preparando el pago...")
+    setMensaje(translate("Preparando el pago..."))
 
     let ordenCreada = false
 
@@ -202,12 +203,12 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
 
       if (!orderId) {
         throw new Error(
-          "PayPal no devolvió una orden válida"
+          translate("PayPal no devolvió una orden válida")
         )
       }
 
       ordenCreada = true
-      setMensaje("Autorizando la tarjeta...")
+      setMensaje(translate("Autorizando la tarjeta..."))
 
       await submit(orderId, {
         name: nombre.trim()
@@ -220,7 +221,7 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
       setRequiereVerificacion(ordenCreada)
       setError(
         err.message ||
-        "No se pudo iniciar el pago con tarjeta."
+        translate("No se pudo iniciar el pago con tarjeta.")
       )
     }
   }
@@ -231,7 +232,7 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
     ocupado.current = true
     setProcesando(true)
     setError("")
-    setMensaje("Consultando el estado...")
+    setMensaje(translate("Consultando el estado..."))
 
     try {
       const resultado = await mutateGraphQL(
@@ -244,19 +245,19 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
 
       if (!pedido) {
         throw new Error(
-          "No se recibió la información del pedido"
+          translate("No se recibió la información del pedido")
         )
       }
 
       if (estadosPagados.includes(pedido.status)) {
         setPagado(true)
         setRequiereVerificacion(false)
-        setMensaje("Pago confirmado correctamente.")
+        setMensaje(translate("Pago confirmado correctamente."))
         onSuccessRef.current?.(pedido)
       } else {
         setRequiereVerificacion(true)
         setMensaje(
-          "El pedido sigue pendiente. Consulta Mis pedidos antes de intentar otro cobro."
+          translate("El pedido sigue pendiente. Consulta Mis pedidos antes de intentar otro cobro.")
         )
       }
     } catch (err) {
@@ -264,7 +265,7 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
       setRequiereVerificacion(true)
       setError(
         err.message ||
-        "No se pudo consultar el pago."
+        translate("No se pudo consultar el pago.")
       )
     } finally {
       ocupado.current = false
@@ -275,8 +276,7 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
   if (pagado) {
     return (
       <div className="notice-card" role="status">
-        Pago confirmado correctamente.
-        ¡Gracias por tu compra!
+        {translate("Pago confirmado correctamente. ¡Gracias por tu compra!")}
       </div>
     )
   }
@@ -287,14 +287,14 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
       onSubmit={pagar}
       aria-busy={procesando}
     >
-      <h3>Pagar con tarjeta mediante PayPal</h3>
+      <h3>{translate("Pagar con tarjeta mediante PayPal")}</h3>
 
       <p>
-        Ingresa los datos aquí para completar tu compra.
+        {translate("Ingresa los datos aquí para completar tu compra.")}
       </p>
 
       <label>
-        Nombre del titular
+        {translate("Nombre del titular")}
         <input
           required
           autoComplete="cc-name"
@@ -303,14 +303,14 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
             setNombre(event.target.value)
           }
           disabled={procesando || requiereVerificacion}
-          placeholder="Como aparece en la tarjeta"
+          placeholder={translate("Como aparece en la tarjeta")}
         />
       </label>
 
       <div>
-        <p>Número de tarjeta</p>
+        <p>{translate("Número de tarjeta")}</p>
         <PayPalCardNumberField
-          placeholder="Número de tarjeta"
+          placeholder={translate("Número de tarjeta")}
           containerStyles={estiloCampo}
         />
       </div>
@@ -323,15 +323,15 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
         }}
       >
         <div>
-          <p>Vencimiento</p>
+          <p>{translate("Vencimiento")}</p>
           <PayPalCardExpiryField
-            placeholder="MM/AA"
+            placeholder={translate("MM/AA")}
             containerStyles={estiloCampo}
           />
         </div>
 
         <div>
-          <p>Código de seguridad</p>
+          <p>{translate("Código de seguridad")}</p>
           <PayPalCardCvvField
             placeholder="CVV"
             containerStyles={estiloCampo}
@@ -341,15 +341,15 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
 
       {fieldsError && (
         <div className="inline-error" role="alert">
-          No se pudieron cargar los campos:
+          {translate("No se pudieron cargar los campos:")}
           {" "}
-          {fieldsError.message}
+          {translate(fieldsError.message)}
         </div>
       )}
 
       {error && (
         <div className="inline-error" role="alert">
-          {error}
+          {translate(error)}
         </div>
       )}
 
@@ -368,8 +368,8 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
         }
       >
         {procesando
-          ? "Procesando..."
-          : "Pagar con tarjeta"}
+          ? translate("Procesando...")
+          : translate("Pagar con tarjeta")}
       </button>
 
       {requiereVerificacion && (
@@ -379,13 +379,12 @@ function FormularioTarjeta({ pedidoId, onSuccess }) {
           onClick={verificarPago}
           disabled={procesando}
         >
-          Verificar estado del pago
+          {translate("Verificar estado del pago")}
         </button>
       )}
 
       <small>
-        Los campos de tarjeta son proporcionados
-        por PayPal.
+        {translate("Los campos de tarjeta son proporcionados por PayPal.")}
       </small>
     </form>
   )
@@ -404,13 +403,13 @@ function ContenidoPayPal({ pedidoId, onSuccess }) {
   })
 
   if (isLoading || (!eligiblePaymentMethods && !error)) {
-    return <p>Cargando formulario de PayPal...</p>
+    return <p>{translate("Cargando formulario de PayPal...")}</p>
   }
 
   if (error) {
     return (
       <div className="inline-error" role="alert">
-        {error.message}
+        {translate(error.message)}
       </div>
     )
   }
@@ -420,8 +419,7 @@ function ContenidoPayPal({ pedidoId, onSuccess }) {
   ) {
     return (
       <div className="notice-card" role="status">
-        El formulario de tarjeta no está disponible
-        para esta operación.
+        {translate("El formulario de tarjeta no está disponible para esta operación.")}
       </div>
     )
   }
@@ -445,7 +443,7 @@ export default function PayPalButtons({
   if (!clientId) {
     return (
       <div className="inline-error" role="alert">
-        Falta configurar PUBLIC_PAYPAL_CLIENT_ID.
+        {translate("Falta configurar PUBLIC_PAYPAL_CLIENT_ID.")}
       </div>
     )
   }

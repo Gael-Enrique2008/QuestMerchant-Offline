@@ -79,3 +79,4 @@
       .client-shell { min-height: 100dvh; }
     }
     
+.auth-card .language-select, .admin-shell .language-select { width: auto; min-height: 40px; padding: 6px 8px; margin-bottom: 8px; }

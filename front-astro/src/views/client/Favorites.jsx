@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import { useEffect, useState } from "react"
 import ClientShell from "../../components/ClientShell"
 import ProductCard from "../../components/ProductCard"
@@ -30,7 +31,7 @@ function FavoritesContent() {
       await api.reload()
     } catch (err) {
       setErrorFavorito(
-        err.message || "No se pudo quitar el producto."
+        err.message || translate("No se pudo quitar el producto.")
       )
     } finally {
       setProcesando(null)
@@ -45,13 +46,13 @@ function FavoritesContent() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">
-              TU COLECCIÓN
+              {translate("TU COLECCIÓN")}
             </span>
 
-            <h1>Me gusta</h1>
+            <h1>{translate("Me gusta")}</h1>
 
             <p>
-              Aquí encontrarás tus productos favoritos.
+              {translate("Aquí encontrarás tus productos favoritos.")}
             </p>
           </div>
 
@@ -60,7 +61,7 @@ function FavoritesContent() {
             className="ghost"
             onClick={() => navigate("/")}
           >
-            Explorar catálogo
+            {translate("Explorar catálogo")}
           </button>
         </div>
 
@@ -83,8 +84,7 @@ function FavoritesContent() {
 
         {!api.loading && !api.error && productos.length === 0 && (
           <Empty>
-            Todavía no tienes productos favoritos.
-            Explora el catálogo y pulsa el corazón ♡.
+            {translate("Todavía no tienes productos favoritos. Explora el catálogo y pulsa el corazón ♡.")}
           </Empty>
         )}
 

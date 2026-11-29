@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import { useState } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
 import { mutateGraphQL } from "../../lib/apollo"
@@ -26,7 +27,7 @@ export default function AdminInvoices() {
   }
 
   if (api.loading) {
-  return <TableSkeleton rows={6} columns={6} title="Facturación" />
+  return <TableSkeleton rows={6} columns={6} title={translate("Facturación")} />
   }
   if (api.error) return <ErrorBox message={api.error} retry={api.reload} />
 
@@ -34,30 +35,30 @@ export default function AdminInvoices() {
 
   return (
     <>
-      <div className="admin-title"><div><span className="eyebrow">SOAP / XML · SIGUIENTE ETAPA</span><h1>Facturas</h1></div></div>
-      <div className="notice-card">La sección ya identifica pedidos pagados y prepara el registro de factura. El timbrado SOAP y el XML real quedan listos para conectarse después.</div>
-      {error && <div className="inline-error standalone">{error}</div>}
+      <div className="admin-title"><div><span className="eyebrow">{translate("SOAP / XML · SIGUIENTE ETAPA")}</span><h1>{translate("Facturas")}</h1></div></div>
+      <div className="notice-card">{translate("La sección ya identifica pedidos pagados y prepara el registro de factura. El timbrado SOAP y el XML real quedan listos para conectarse después.")}</div>
+      {error && <div className="inline-error standalone">{translate(error)}</div>}
       {eligible.length > 0 && (
         <div className="panel">
-          <div className="panel-head"><h2>Pedidos listos para facturar</h2></div>
+          <div className="panel-head"><h2>{translate("Pedidos listos para facturar")}</h2></div>
           <div className="invoice-ready-grid">
-            {eligible.map((order) => <div className="invoice-ready" key={order.id}><div><strong>{order.numeroPedido}</strong><span>${Number(order.total).toLocaleString("es-MX")}</span></div><button onClick={() => prepare(order.id)}>Preparar factura</button></div>)}
+            {eligible.map((order) => <div className="invoice-ready" key={order.id}><div><strong>{order.numeroPedido}</strong><span>${Number(order.total).toLocaleString("es-MX")}</span></div><button onClick={() => prepare(order.id)}>{translate("Preparar factura")}</button></div>)}
           </div>
         </div>
       )}
       <div className="panel">
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Pedido</th><th>Total</th><th>Folio</th><th>Fecha</th><th>Estado</th><th>XML</th></tr></thead>
+            <thead><tr><th>{translate("Pedido")}</th><th>Total</th><th>{translate("Folio")}</th><th>{translate("Fecha")}</th><th>{translate("Estado")}</th><th>XML</th></tr></thead>
             <tbody>
               {api.data.facturas.map((invoice) => (
                 <tr key={invoice.id}>
                   <td><strong>{invoice.pedido.numeroPedido}</strong></td>
                   <td>${Number(invoice.pedido.total).toLocaleString("es-MX")}</td>
-                  <td>{invoice.folio || "Pendiente"}</td>
+                  <td>{invoice.folio || translate("Pendiente")}</td>
                   <td>{new Date(invoice.fecha).toLocaleString("es-MX")}</td>
                   <td><Status value={invoice.estado} /></td>
-                  <td>{invoice.xml ? "Disponible" : "Pendiente SOAP"}</td>
+                  <td>{invoice.xml ? "Disponible" : translate("Pendiente SOAP")}</td>
                 </tr>
               ))}
             </tbody>

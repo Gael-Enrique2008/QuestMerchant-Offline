@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import { ErrorBox, Status } from "../../components/Ui"
 import { Q_ADMIN_PAGOS } from "../../lib/queries"
 import { useApi } from "../../lib/useApi"
@@ -12,7 +13,7 @@ export default function AdminPayments() {
   ])
 
   if (api.loading) {
-    return <TableSkeleton rows={7} columns={5} title="Pagos" />
+    return <TableSkeleton rows={7} columns={5} title={translate("Pagos")} />
   }
 
   if (api.error) {
@@ -25,8 +26,8 @@ export default function AdminPayments() {
     <>
       <div className="admin-title">
         <div>
-          <span className="eyebrow">TRANSACCIONES</span>
-          <h1>Pagos</h1>
+          <span className="eyebrow">{translate("TRANSACCIONES")}</span>
+          <h1>{translate("Pagos")}</h1>
         </div>
       </div>
 
@@ -35,11 +36,11 @@ export default function AdminPayments() {
           <table>
             <thead>
               <tr>
-                <th>Pedido</th>
-                <th>Proveedor</th>
-                <th>Monto</th>
-                <th>Fecha</th>
-                <th>Estado</th>
+                <th>{translate("Pedido")}</th>
+                <th>{translate("Proveedor")}</th>
+                <th>{translate("Monto")}</th>
+                <th>{translate("Fecha")}</th>
+                <th>{translate("Estado")}</th>
               </tr>
             </thead>
             <tbody>
@@ -55,7 +56,7 @@ export default function AdminPayments() {
 
               {pagos.length === 0 && (
                 <tr>
-                  <td colSpan={5}>Todavía no hay pagos registrados.</td>
+                  <td colSpan={5}>{translate("Todavía no hay pagos registrados.")}</td>
                 </tr>
               )}
             </tbody>

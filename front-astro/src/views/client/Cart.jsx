@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 
 import ClientShell from "../../components/ClientShell"
 import { Empty } from "../../components/Ui"
@@ -35,15 +36,15 @@ export default function Cart() {
     >
       <div className="section-heading">
         <div>
-          <span className="eyebrow">TU COMPRA</span>
-          <h1>Carrito</h1>
+          <span className="eyebrow">{translate("TU COMPRA")}</span>
+          <h1>{translate("Carrito")}</h1>
         </div>
       </div>
 
       {!usuario ? (
-        <Empty>Inicia sesión para consultar tu carrito.</Empty>
+        <Empty>{translate("Inicia sesión para consultar tu carrito.")}</Empty>
       ) : !items.length ? (
-        <Empty>Tu carrito está vacío. El dragón no se va a derrotar solo :p</Empty>
+        <Empty>{translate("Tu carrito está vacío. El dragón no se va a derrotar solo :p")}</Empty>
       ) : (
         <div className="cart-layout">
           <div className="cart-list">
@@ -56,10 +57,10 @@ export default function Cart() {
                     setAllSelected(usuario.id, event.target.checked)
                   }
                 />
-                Seleccionar todos
+                {translate("Seleccionar todos")}
               </label>
               <span>
-                {seleccionados.length} de {items.length} productos seleccionados
+                {seleccionados.length} {translate("de")} {items.length} {translate("productos seleccionados")}
               </span>
             </div>
 
@@ -75,22 +76,22 @@ export default function Cart() {
                     onChange={(event) =>
                       setSelected(usuario.id, item.producto.id, event.target.checked)
                     }
-                    aria-label={`Incluir ${item.producto.nombre} en la compra`}
+                    aria-label={`${translate("Incluir")} ${translate(item.producto.nombre)} ${translate("en la compra")}`}
                   />
                 </label>
 
                 <img
                   src={item.producto.imagen || "/images/dados-arcanos.jpg"}
-                  alt={item.producto.nombre}
+                  alt={translate(item.producto.nombre)}
                 />
 
                 <div className="cart-item-info">
-                  <h3>{item.producto.nombre}</h3>
+                  <h3>{translate(item.producto.nombre)}</h3>
                   <span>
                     ${Number(item.producto.precio).toLocaleString("es-MX")}
                   </span>
                   {item.seleccionado === false && (
-                    <small className="cart-reserved">Guardado para después</small>
+                    <small className="cart-reserved">{translate("Guardado para después")}</small>
                   )}
                 </div>
 
@@ -125,22 +126,22 @@ export default function Cart() {
                   className="danger"
                   onClick={() => remove(usuario.id, item.producto.id)}
                 >
-                  Quitar
+                  {translate("Quitar")}
                 </button>
               </div>
             ))}
           </div>
 
           <aside className="summary-card">
-            <span className="eyebrow">RESUMEN DE COMPRA</span>
+            <span className="eyebrow">{translate("RESUMEN DE COMPRA")}</span>
 
             <div className="summary-line">
-              <span>Productos seleccionados</span>
+              <span>{translate("Productos seleccionados")}</span>
               <strong>{cantidadSeleccionada}</strong>
             </div>
 
             <div className="summary-line total">
-              <span>Total a pagar</span>
+              <span>{translate("Total a pagar")}</span>
               <strong>
                 ${Number(totalSeleccionado).toLocaleString("es-MX")}
               </strong>
@@ -151,11 +152,11 @@ export default function Cart() {
               disabled={!seleccionados.length}
               onClick={() => navigate("/checkout")}
             >
-              Comprar seleccionados
+              {translate("Comprar seleccionados")}
             </button>
 
             <p className="cart-selection-help">
-              Los productos sin marcar permanecerán guardados en tu carrito.
+              {translate("Los productos sin marcar permanecerán guardados en tu carrito.")}
             </p>
           </aside>
         </div>

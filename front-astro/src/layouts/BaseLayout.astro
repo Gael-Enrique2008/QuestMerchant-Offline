@@ -4,11 +4,12 @@ import "../styles/global.css"
 import "../styles/styles.css"
     import "../styles/responsive.css"
     import { getRelativeLocaleUrl } from "astro:i18n"
+    import { translateFor } from "../lib/i18n"
 
     const locale = Astro.currentLocale === "en" ? "en" : "es"
     const en = locale === "en"
     const path = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/"
-    const localized = path === "/" || /^\/producto\/[^/]+\/?$/.test(path)
+    const localized = true
     const esUrl = getRelativeLocaleUrl("es", path.slice(1))
     const enUrl = getRelativeLocaleUrl("en", path.slice(1))
     const absolute = (url: string) => new URL(url, Astro.site ?? Astro.url).href
@@ -26,10 +27,10 @@ const {
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover.0"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
 
-    <title>{title}</title>
+    <title>{translateFor(title, locale)}</title>
         {localized && <>
           <link rel="alternate" hreflang="es" href={absolute(esUrl)} />
           <link rel="alternate" hreflang="en" href={absolute(enUrl)} />

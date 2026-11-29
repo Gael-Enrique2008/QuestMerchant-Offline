@@ -1,5 +1,4 @@
-import { t, isEnglish } from "../../lib/i18n"
-import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
+import { t, translate, isEnglish } from "../../lib/i18n"
 
 import { useEffect, useState } from "react"
 import ClientShell from "../../components/ClientShell"
@@ -31,7 +30,6 @@ export default function ProductDetail({ id }) {
     []
   )
 
-  const { translate, unavailable } = useCatalogTranslations({ ...productQuery.data, ...categoryQuery.data })
   const product = productQuery.data?.producto
 
   const categoriasProducto =
@@ -106,7 +104,7 @@ export default function ProductDetail({ id }) {
       cantidad
     )
 
-    setToast(t('Agregado al carrito', 'Added to cart'))
+    setToast(translate("Agregado al carrito"))
   }
 
   return (
@@ -117,10 +115,9 @@ export default function ProductDetail({ id }) {
       }
       onCategory={() => navigate("/")}
     >
-      {unavailable && <p role="status">Some translations are unavailable. Original text is shown.</p>}
       {toast && (
         <div className="toast" role="status">
-          {toast}
+          {translate(toast)}
         </div>
       )}
 
@@ -141,10 +138,10 @@ export default function ProductDetail({ id }) {
         !productQuery.error &&
         !product?.activo && (
           <div className="detail-info">
-            <h1>{t('Producto no disponible', 'Product unavailable')}</h1>
+            <h1>{translate("Producto no disponible")}</h1>
 
             <p>
-              {t("Este producto fue retirado del catálogo o ya no está disponible.", "This product was removed from the catalog or is no longer available.")}
+              {translate("Este producto fue retirado del catálogo o ya no está disponible.")}
             </p>
 
             <button
@@ -152,7 +149,7 @@ export default function ProductDetail({ id }) {
               className="ghost"
               onClick={() => navigate("/")}
             >
-              {t('Volver al catálogo', 'Back to catalog')}
+              {translate("Volver al catálogo")}
             </button>
           </div>
         )}
@@ -185,7 +182,7 @@ export default function ProductDetail({ id }) {
                 ))
               ) : (
                 <span className="pill">
-                  {t('Sin categoría', 'Uncategorized')}
+                  {translate("Sin categoría")}
                 </span>
               )}
             </div>
@@ -209,8 +206,8 @@ export default function ProductDetail({ id }) {
               }
             >
               {stock > 0
-                ? `${stock} ${t("disponibles", "available")}`
-                : t('Agotado', 'Sold out')}
+                ? `${stock} ${translate("disponibles")}`
+                : translate("Agotado")}
             </span>
 
             <div className="quantity-row">
@@ -223,7 +220,7 @@ export default function ProductDetail({ id }) {
                     Math.max(1, q - 1)
                   )
                 }
-                aria-label={t('Disminuir cantidad', 'Decrease quantity')}
+                aria-label={translate("Disminuir cantidad")}
               >
                 −
               </button>
@@ -239,7 +236,7 @@ export default function ProductDetail({ id }) {
                     Math.min(stock, q + 1)
                   )
                 }
-                aria-label={t('Aumentar cantidad', 'Increase quantity')}
+                aria-label={translate("Aumentar cantidad")}
               >
                 +
               </button>
@@ -252,8 +249,8 @@ export default function ProductDetail({ id }) {
                 disabled={!disponible}
               >
                 {disponible
-                  ? t('Agregar al carrito', 'Add to cart')
-                  : t('Sin existencias', 'Out of stock')}
+                  ? translate("Agregar al carrito")
+                  : translate("Sin existencias")}
               </button>
 
               <button
@@ -261,7 +258,7 @@ export default function ProductDetail({ id }) {
                 className="ghost"
                 onClick={() => navigate("/")}
               >
-                {t('Volver', 'Back')}
+                {translate("Volver")}
               </button>
             </div>
           </div>

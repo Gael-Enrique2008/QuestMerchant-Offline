@@ -1,3 +1,4 @@
+import { translate } from "../../lib/i18n"
 import Skeleton from "./Skeleton";
 
 export default function ProductDetailSkeleton() {
@@ -5,7 +6,7 @@ export default function ProductDetailSkeleton() {
     <div
       className="detail-grid"
       role="status"
-      aria-label="Cargando detalles del producto"
+      aria-label={translate("Cargando detalles del producto")}
       aria-busy="true"
     >
       <div className="detail-image-wrap">

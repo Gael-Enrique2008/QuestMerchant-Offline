@@ -1,3 +1,5 @@
+import LanguageSelector from "../../components/LanguageSelector"
+import { translate } from "../../lib/i18n"
 
 import { useState } from "react"
 import { mutateGraphQL } from "../../lib/apollo"
@@ -25,17 +27,17 @@ export default function PasswordRecovery({ mode = "request" }) {
 
     if (esRestablecer) {
       if (!token) {
-        setError("Este enlace de recuperación no es válido")
+        setError(translate("Este enlace de recuperación no es válido"))
         return
       }
 
       if (password.length < 8 || password.length > 128) {
-        setError("La contraseña debe tener entre 8 y 128 caracteres")
+        setError(translate("La contraseña debe tener entre 8 y 128 caracteres"))
         return
       }
 
       if (password !== confirmacion) {
-        setError("Las contraseñas no coinciden")
+        setError(translate("Las contraseñas no coinciden"))
         return
       }
     }
@@ -50,7 +52,7 @@ export default function PasswordRecovery({ mode = "request" }) {
         })
 
         if (resultado.restablecerPassword !== true) {
-          throw new Error("No se pudo restablecer la contraseña")
+          throw new Error(translate("No se pudo restablecer la contraseña"))
         }
 
         window.history.replaceState(null, "", window.location.pathname)
@@ -62,7 +64,7 @@ export default function PasswordRecovery({ mode = "request" }) {
 
       setExito(true)
     } catch (err) {
-      setError(err.message || "No se pudo completar la solicitud")
+      setError(err.message || translate("No se pudo completar la solicitud"))
     } finally {
       setLoading(false)
     }
@@ -72,12 +74,13 @@ export default function PasswordRecovery({ mode = "request" }) {
     <main className="auth-screen">
       <div className="auth-card">
         <div className="auth-heading">
+            <LanguageSelector />
           <span className="eyebrow">QUEST MERCHANT</span>
-          <h1>{esRestablecer ? "Nueva contraseña" : "Recuperar contraseña"}</h1>
+          <h1>{esRestablecer ? translate("Nueva contraseña") : translate("Recuperar contraseña")}</h1>
           <p>
             {esRestablecer
-              ? "Escribe tu nueva contraseña para volver a entrar a tu cuenta."
-              : "Te enviaremos un enlace para restablecer tu contraseña."}
+              ? translate("Escribe tu nueva contraseña para volver a entrar a tu cuenta.")
+              : translate("Te enviaremos un enlace para restablecer tu contraseña.")}
           </p>
         </div>
 
@@ -85,11 +88,11 @@ export default function PasswordRecovery({ mode = "request" }) {
           <div className="notice-card" role="status">
             <p>
               {esRestablecer
-                ? "Tu contraseña se cambió correctamente. Ya puedes iniciar sesión."
-                : "Si existe una cuenta activa con ese correo, recibirás un enlace válido por 30 minutos. Revisa también la carpeta de spam."}
+                ? translate("Tu contraseña se cambió correctamente. Ya puedes iniciar sesión.")
+                : translate("Si existe una cuenta activa con ese correo, recibirás un enlace válido por 30 minutos. Revisa también la carpeta de spam.")}
             </p>
             <button type="button" onClick={() => navigate("/login")}>
-              Ir a iniciar sesión
+              {translate("Ir a iniciar sesión")}
             </button>
           </div>
         ) : (
@@ -98,12 +101,12 @@ export default function PasswordRecovery({ mode = "request" }) {
               <>
                 {!token && (
                   <div className="inline-error" role="alert">
-                    El enlace no contiene un token válido.
+                    {translate("El enlace no contiene un token válido.")}
                   </div>
                 )}
 
                 <label className="recovery-field">
-                  Nueva contraseña
+                  {translate("Nueva contraseña")}
                   <input
                     type={mostrar ? "text" : "password"}
                     value={password}
@@ -116,7 +119,7 @@ export default function PasswordRecovery({ mode = "request" }) {
                 </label>
 
                 <label className="recovery-field">
-                  Confirmar contraseña
+                  {translate("Confirmar contraseña")}
                   <input
                     type={mostrar ? "text" : "password"}
                     value={confirmacion}
@@ -134,12 +137,12 @@ export default function PasswordRecovery({ mode = "request" }) {
                     checked={mostrar}
                     onChange={(event) => setMostrar(event.target.checked)}
                   />
-                  Mostrar contraseñas
+                  {translate("Mostrar contraseñas")}
                 </label>
               </>
             ) : (
               <label className="recovery-field">
-                Correo electrónico
+                {translate("Correo electrónico")}
                 <input
                   type="email"
                   value={email}
@@ -151,7 +154,7 @@ export default function PasswordRecovery({ mode = "request" }) {
               </label>
             )}
 
-            {error && <div className="inline-error" role="alert">{error}</div>}
+            {error && <div className="inline-error" role="alert">{translate(error)}</div>}
 
             <button
               type="submit"
@@ -159,17 +162,17 @@ export default function PasswordRecovery({ mode = "request" }) {
               disabled={loading || (esRestablecer && !token)}
             >
               {loading
-                ? "Procesando..."
+                ? translate("Procesando...")
                 : esRestablecer
-                  ? "Guardar nueva contraseña"
-                  : "Enviar enlace de recuperación"}
+                  ? translate("Guardar nueva contraseña")
+                  : translate("Enviar enlace de recuperación")}
             </button>
           </form>
         )}
 
         <div className="auth-switch">
           <button type="button" className="ghost" onClick={() => navigate("/login")}>
-            Volver a iniciar sesión
+            {translate("Volver a iniciar sesión")}
           </button>
         </div>
       </div>

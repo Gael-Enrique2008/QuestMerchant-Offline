@@ -44,10 +44,10 @@ export default function ClientShell({
   useEffect(() => {
     function showConnection(usingCache = false) {
       if (!navigator.onLine) {
-        setOfflineStatus(t('Sin conexión. Los precios y existencias guardados pueden haber cambiado.', 'Offline. Saved prices and stock may have changed.'))
+        setOfflineStatus(translate("Sin conexión. Los precios y existencias guardados pueden haber cambiado."))
       } else {
         setOfflineStatus(usingCache
-          ? t('Mostrando datos guardados. Los precios y existencias pueden haber cambiado.', 'Showing saved data. Prices and stock may have changed.')
+          ? translate("Mostrando datos guardados. Los precios y existencias pueden haber cambiado.")
           : "")
       }
     }
@@ -95,19 +95,18 @@ export default function ClientShell({
             type="search"
             value={search || ""}
             onChange={(e) => setSearch?.(e.target.value)}
-            placeholder={t('Buscar productos...', 'Search products...')}
-            aria-label={t('Buscar productos', 'Search products')}
+            placeholder={translate("Buscar productos...")}
+            aria-label={translate("Buscar productos")}
             disabled={!setSearch}
           />
         </div>
 
         <div className="top-actions">
-              <select className="language-select" aria-label={t("Idioma", "Language")}
+              <select className="language-select" aria-label={translate("Idioma")}
                 value={isEnglish() ? "en" : "es"}
                 onChange={(event) => {
                   const path = location.pathname.replace(/^\/en(?=\/|$)/, "") || "/"
-                  const supported = path === "/" || /^\/producto\/[^/]+\/?$/.test(path)
-                  const target = supported ? path : "/"
+                  const target = path
                   location.href = (event.target.value === "en" ? "/en" : "") + target + location.search
                 }}>
                 <option value="es">ES</option>
@@ -123,7 +122,7 @@ export default function ClientShell({
             }
           >
             🛒
-            <span>{t("Carrito", "Cart")} ({count})</span>
+            <span>{translate("Carrito")} ({count})</span>
           </button>
 
           {!usuario ? (
@@ -131,7 +130,7 @@ export default function ClientShell({
               className="account-login"
               onClick={() => navigate("/login")}
             >
-              {t('Iniciar sesión', 'Sign in')}
+              {translate("Iniciar sesión")}
             </button>
           ) : (
             <div className="account-wrapper">
@@ -142,11 +141,11 @@ export default function ClientShell({
                   setShowAccount((prev) => !prev)
                 }
                 aria-expanded={showAccount}
-                aria-label={t('Menú de cuenta', 'Account menu')}
+                aria-label={translate("Menú de cuenta")}
               >
                 <img
                   src={`/avatars/${avatar}`}
-                  alt={t('Avatar del usuario', 'User avatar')}
+                  alt={translate("Avatar del usuario")}
                   onError={(e) => {
                     e.currentTarget.onerror = null
                     e.currentTarget.src = "/avatars/star.svg"
@@ -161,20 +160,20 @@ export default function ClientShell({
 
                   <div className="account-menu-heading">
                     <strong>{usuario.nombre}</strong>
-                    <small>{t('Mi cuenta', 'My account')}</small>
+                    <small>{translate("Mi cuenta")}</small>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => goTo("/me-gusta")}
                   >
-                    {t('♥ Mis favoritos', '♥ My favorites')}
+                    {translate("♥ Mis favoritos")}
                   </button>
 
                   <button
                     onClick={() => goTo("/pedidos")}
                   >
-                    {t('Mis pedidos', 'My orders')}
+                    {translate("Mis pedidos")}
                   </button>
 
                   <button
@@ -183,14 +182,14 @@ export default function ClientShell({
                       setShowAvatars(true)
                     }}
                   >
-                    {t('Cambiar avatar', 'Change avatar')}
+                    {translate("Cambiar avatar")}
                   </button>
 
                   {usuario.rol === "ADMIN" && (
                     <button
                       onClick={() => goTo("/admin")}
                     >
-                      {t('Panel administrador', 'Admin panel')}
+                      {translate("Panel administrador")}
                     </button>
                   )}
 
@@ -200,7 +199,7 @@ export default function ClientShell({
                     className="account-logout"
                     onClick={handleLogout}
                   >
-                    {t('Cerrar sesión', 'Sign out')}
+                    {translate("Cerrar sesión")}
                   </button>
 
                 </div>
@@ -219,21 +218,21 @@ export default function ClientShell({
       </main>
 
       <footer className="footer footer-full">
-        {t('Quest Merchant · Tu próxima aventura comienza aquí', 'Quest Merchant · Your next adventure starts here')}
+        {translate("Quest Merchant · Tu próxima aventura comienza aquí")}
       </footer>
 
       <Drawer
         open={showAvatars}
         onOpenChange={setShowAvatars}
         side="right"
-        ariaLabel={t('Seleccionar avatar', 'Select avatar')}
+        ariaLabel={translate("Seleccionar avatar")}
         className="avatar-drawer"
         backdropClassName="avatar-drawer-backdrop"
       >
         <div className="avatar-drawer-header">
           <div>
-            <span className="eyebrow">{t('PERSONAJE', 'CHARACTER')}</span>
-            <h2>{t('Elige tu clase', 'Choose your class')}</h2>
+            <span className="eyebrow">{translate("PERSONAJE")}</span>
+            <h2>{translate("Elige tu clase")}</h2>
           </div>
 
           <button
