@@ -1,3 +1,4 @@
+import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
 import { t, translate, isEnglish } from "../../lib/i18n"
 
 import { useEffect, useState } from "react"
@@ -31,6 +32,7 @@ export default function ProductDetail({ id }) {
   )
 
   const product = productQuery.data?.producto
+  const { translate: catalogTranslate, unavailable: catalogTranslationUnavailable } = useCatalogTranslations({ producto: product })
 
   const categoriasProducto =
     Array.isArray(product?.categorias) &&
@@ -115,6 +117,7 @@ export default function ProductDetail({ id }) {
       }
       onCategory={() => navigate("/")}
     >
+      {catalogTranslationUnavailable && <p role="status">Some product translations are unavailable. Original text is shown.</p>}
       {toast && (
         <div className="toast" role="status">
           {translate(toast)}
@@ -160,7 +163,7 @@ export default function ProductDetail({ id }) {
             <img
               className="detail-image"
               src={product.imagen || "/images/dados-arcanos.jpg"}
-              alt={translate(product.nombre)}
+              alt={catalogTranslate(product.nombre)}
               width={800}
               height={600}
               loading="eager"
@@ -177,7 +180,7 @@ export default function ProductDetail({ id }) {
                     className="pill"
                     key={categoria.id}
                   >
-                    {translate(categoria.nombre)}
+                    {catalogTranslate(categoria.nombre)}
                   </span>
                 ))
               ) : (
@@ -187,9 +190,9 @@ export default function ProductDetail({ id }) {
               )}
             </div>
 
-            <h1>{translate(product.nombre)}</h1>
+            <h1>{catalogTranslate(product.nombre)}</h1>
 
-            <p>{translate(product.descripcion)}</p>
+            <p>{catalogTranslate(product.descripcion)}</p>
 
             <strong className="detail-price">
               $

@@ -3,6 +3,7 @@ import { TiltCard } from "@/components/motion/tilt-card"
 
 export default function ProductCard({
   product,
+  catalogTranslate = translate,
   onOpen,
   onToggleFavorito,
   procesandoFavorito = false
@@ -17,7 +18,7 @@ export default function ProductCard({
         <button
           type="button"
           className="product-card-open"
-          aria-label={`${translate("Ver detalles de")} ${translate(product.nombre)}`}
+          aria-label={`${translate("Ver detalles de")} ${catalogTranslate(product.nombre)}`}
           onClick={() => onOpen(product.id)}
         />
 
@@ -32,8 +33,8 @@ export default function ProductCard({
             aria-pressed={Boolean(product.esFavorito)}
             aria-label={
               product.esFavorito
-                ? `${translate("Quitar")} ${translate(product.nombre)} ${translate("de favoritos")}`
-                : `${translate("Agregar")} ${translate(product.nombre)} ${translate("a favoritos")}`
+                ? `${translate("Quitar")} ${catalogTranslate(product.nombre)} ${translate("de favoritos")}`
+                : `${translate("Agregar")} ${catalogTranslate(product.nombre)} ${translate("a favoritos")}`
             }
             title={
               product.esFavorito
@@ -47,12 +48,12 @@ export default function ProductCard({
 
         <img
           src={product.imagen || "/images/dados-arcanos.jpg"}
-          alt={translate(product.nombre)}
+          alt={catalogTranslate(product.nombre)}
         />
 
         <div className="product-meta">
           <span className="pill">
-            {translate(product.categoria?.nombre) || translate("Producto")}
+            {catalogTranslate(product.categoria?.nombre) || translate("Producto")}
           </span>
 
           <span className={product.stock <= 5 ? "stock low" : "stock"}>
@@ -60,10 +61,10 @@ export default function ProductCard({
           </span>
         </div>
 
-        <h3>{translate(product.nombre)}</h3>
+        <h3>{catalogTranslate(product.nombre)}</h3>
 
         <p>
-          {translate(product.descripcion) || translate("Producto de Quest Merchant")}
+          {catalogTranslate(product.descripcion) || translate("Producto de Quest Merchant")}
         </p>
 
         <div className="product-footer">

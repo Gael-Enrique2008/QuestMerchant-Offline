@@ -1,3 +1,4 @@
+import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
 import { translate } from "../../lib/i18n"
 
 import { lazy, Suspense, useEffect, useRef, useState } from "react"
@@ -24,6 +25,7 @@ export default function Orders() {
 
   const categories = useApi(Q_CATEGORIAS, {}, [])
   const orders = useApi(Q_MIS_PEDIDOS, {}, [usuario?.id])
+  const { translate: catalogTranslate, unavailable: catalogTranslationUnavailable } = useCatalogTranslations({ productos: (orders.data?.misPedidos || []).flatMap(order => (order.detalles || []).map(detail => ({ nombre: detail.producto?.nombre }))) })
 
   const [operaciones, setOperaciones] = useState({})
   const [verificando, setVerificando] = useState(null)
@@ -312,7 +314,7 @@ export default function Orders() {
               {order.detalles.map((detail) => (
                 <div className="order-line" key={detail.id}>
                   <span>
-                    {detail.cantidad} × {translate(detail.producto.nombre)}
+                    {detail.cantidad} × {catalogTranslate(detail.producto.nombre)}
                   </span>
 
                   <strong>

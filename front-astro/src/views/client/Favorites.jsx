@@ -1,3 +1,4 @@
+import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
 import { translate } from "../../lib/i18n"
 import { useEffect, useState } from "react"
 import ClientShell from "../../components/ClientShell"
@@ -39,6 +40,7 @@ function FavoritesContent() {
   }
 
   const productos = api.data?.misFavoritos || []
+  const { translate: catalogTranslate, unavailable: catalogTranslationUnavailable } = useCatalogTranslations({ productos })
 
   return (
     <ClientShell navigate={navigate}>
@@ -92,6 +94,7 @@ function FavoritesContent() {
           <div className="product-grid">
             {productos.map((producto) => (
               <ProductCard
+                catalogTranslate={catalogTranslate}
                 key={producto.id}
                 product={producto}
                 onOpen={(id) =>

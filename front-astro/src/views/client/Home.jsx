@@ -1,3 +1,4 @@
+import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
 import { t, translate, isEnglish } from "../../lib/i18n"
 
 import { useEffect, useState } from "react"
@@ -44,9 +45,10 @@ export default function Home() {
   }, [usuario?.id])
 
   const categories = data?.categorias || []
+  const { translate: catalogTranslate, unavailable: catalogTranslationUnavailable } = useCatalogTranslations(data)
   const products = (data?.productos || []).filter(product =>
         !isEnglish() || [product.nombre, product.descripcion].some(value =>
-          String(translate(value) ?? "").toLowerCase().includes(search.toLowerCase())
+          String(catalogTranslate(value) ?? "").toLowerCase().includes(search.toLowerCase())
         )
       )
 
@@ -169,6 +171,7 @@ export default function Home() {
       </section>
 
       <section className="catalog-section">
+        {catalogTranslationUnavailable && <p role="status">Some product translations are unavailable. Original text is shown.</p>}
         <div className="section-heading">
           <div>
             <span className="eyebrow">
@@ -177,7 +180,7 @@ export default function Home() {
 
             <h2>
               {categoryId
-                ? translate(categories.find(
+                ? catalogTranslate(categories.find(
                     (item) =>
                       String(item.id) === String(categoryId)
                   )?.nombre) || translate("Productos")
@@ -225,7 +228,7 @@ export default function Home() {
                 String(categoryId) === String(category.id)
               }
             >
-              {translate(category.nombre)}
+              {catalogTranslate(category.nombre)}
             </button>
           ))}
         </div>
@@ -254,6 +257,7 @@ export default function Home() {
           <div className="product-grid">
             {products.map((product, index) => (
               <ProductCard
+                catalogTranslate={catalogTranslate}
                 key={product.id}
                 product={product}
                 priority={index === 0}

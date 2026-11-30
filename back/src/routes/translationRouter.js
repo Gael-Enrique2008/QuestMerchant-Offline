@@ -1,5 +1,6 @@
 import express from "express"
 import cors from "cors"
+import { pool } from "../db/connection.js"
 
 export const translationRouter = express.Router()
 
@@ -35,7 +36,24 @@ translationRouter.post("/", async (req, res) => {
   const key = process.env.DEEPL_API_KEY?.trim()
   if (!key) return res.status(503).json({ error: "Translation service not configured" })
 
-  const missing = [...new Set(texts)].filter(text => !cache.has(text))
+  const candidates = [...new Set(texts)].filter(text => !cache.has(text))
+  // Translate only text currently published in the catalog, not arbitrary
+  // user input, profiles, shipping addresses or payment information.
+  let missing
+  try {
+    if (candidates.length) {
+      const { rows } = await pool.query(
+        `SELECT nombre AS text FROM producto WHERE activo AND nombre = ANY($1::text[])
+         UNION SELECT descripcion AS text FROM producto WHERE activo AND descripcion = ANY($1::text[])
+         UNION SELECT nombre AS text FROM categoria WHERE activo AND nombre = ANY($1::text[])`,
+        [candidates]
+      )
+      const allowedTexts = new Set(rows.map(row => row.text))
+      missing = candidates.filter(text => allowedTexts.has(text))
+    } else missing = []
+  } catch {
+    return res.status(503).json({ error: "Catalog unavailable" })
+  }
   const resolved = new Map(texts.filter(text => cache.has(text)).map(text => [text, cache.get(text)]))
   if (missing.length) {
     const now = Date.now()
@@ -49,7 +67,8 @@ translationRouter.post("/", async (req, res) => {
       characters = 0
     }
     const cost = missing.reduce((sum, text) => sum + [...text].length, 0)
-    const limit = Number(process.env.TRANSLATION_DAILY_LIMIT || 15000)
+    const configuredLimit = Number(process.env.TRANSLATION_DAILY_LIMIT || 15000)
+    const limit = Number.isFinite(configuredLimit) && configuredLimit >= 0 ? Math.min(configuredLimit, 50000) : 15000
     if (requestCount >= 15 || characters + cost > limit) {
       return res.status(429).json({ error: "Translation limit reached" })
     }
@@ -89,5 +108,5 @@ translationRouter.post("/", async (req, res) => {
   }
 
   res.set("Cache-Control", "no-store")
-  return res.json({ translations: texts.map(text => resolved.get(text)) })
+  return res.json({ translations: texts.map(text => resolved.get(text) ?? null) })
 })

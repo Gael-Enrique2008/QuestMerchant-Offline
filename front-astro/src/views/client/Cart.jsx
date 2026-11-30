@@ -1,3 +1,4 @@
+import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
 import { translate } from "../../lib/i18n"
 
 import ClientShell from "../../components/ClientShell"
@@ -16,6 +17,7 @@ export default function Cart() {
   const setSelected = useCartStore((state) => state.setSelected)
   const setAllSelected = useCartStore((state) => state.setAllSelected)
   const categories = useApi(Q_CATEGORIAS, {}, [])
+  const { translate: catalogTranslate, unavailable: catalogTranslationUnavailable } = useCatalogTranslations({ productos: items.map(item => ({ nombre: item.producto?.nombre })) })
 
   const seleccionados = items.filter((item) => item.seleccionado !== false)
   const todosSeleccionados = seleccionados.length === items.length
@@ -76,17 +78,17 @@ export default function Cart() {
                     onChange={(event) =>
                       setSelected(usuario.id, item.producto.id, event.target.checked)
                     }
-                    aria-label={`${translate("Incluir")} ${translate(item.producto.nombre)} ${translate("en la compra")}`}
+                    aria-label={`${translate("Incluir")} ${catalogTranslate(item.producto.nombre)} ${translate("en la compra")}`}
                   />
                 </label>
 
                 <img
                   src={item.producto.imagen || "/images/dados-arcanos.jpg"}
-                  alt={translate(item.producto.nombre)}
+                  alt={catalogTranslate(item.producto.nombre)}
                 />
 
                 <div className="cart-item-info">
-                  <h3>{translate(item.producto.nombre)}</h3>
+                  <h3>{catalogTranslate(item.producto.nombre)}</h3>
                   <span>
                     ${Number(item.producto.precio).toLocaleString("es-MX")}
                   </span>

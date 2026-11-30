@@ -1,3 +1,4 @@
+import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
 import { translate } from "../../lib/i18n"
 import { useState } from "react"
 import ClientShell from "../../components/ClientShell"
@@ -38,6 +39,7 @@ export default function Checkout() {
   )
 
   const categories = useApi(Q_CATEGORIAS, {}, [])
+  const { translate: catalogTranslate, unavailable: catalogTranslationUnavailable } = useCatalogTranslations({ productos: selectedItems.map(item => ({ nombre: item.producto?.nombre })) })
 
   const [form, setForm] = useState(initial)
   const [provider, setProvider] = useState("MERCADO_PAGO")
@@ -492,7 +494,7 @@ export default function Checkout() {
                 key={item.producto.id}
               >
                 <span>
-                  {item.cantidad} × {translate(item.producto.nombre)}
+                  {item.cantidad} × {catalogTranslate(item.producto.nombre)}
                 </span>
 
                 <strong>
