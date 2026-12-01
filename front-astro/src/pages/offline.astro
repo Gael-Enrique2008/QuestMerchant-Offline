@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+export const prerender = true
+---
+<BaseLayout title="Sin conexión | Quest Merchant">
+  <main class="offline-fallback">
+    <img src="/icons/quest-192.png" width="52" height="52" alt="" />
+    <h1 data-message>Esta página no está guardada</h1>
+    <p data-message>Quest Merchant no pudo conectarse. Regresa al catálogo que ya consultaste o recupera la conexión y vuelve a abrir esta página.</p>
+    <a data-message id="catalog-link" href="/">Volver al catálogo</a>
+  </main>
+</BaseLayout>
+<script>
+  import { translate } from "../lib/i18n"
+  import { getCurrentLocale, localizedPath } from "../lib/locales.mjs"
+  const locale = getCurrentLocale()
+  document.title = translate("Sin conexión | Quest Merchant", locale)
+  for (const element of document.querySelectorAll("[data-message]")) {
+    element.textContent = translate(element.textContent || "", locale)
+  }
+  document.querySelector("#catalog-link")?.setAttribute("href", localizedPath("/", locale))
+</script>
+<style>
+  .offline-fallback { max-width:34rem; margin: max(24px, env(safe-area-inset-top)) auto; padding: 24px; border-radius:24px; background:white; color:#30435f; }
+</style>

@@ -1,7 +1,8 @@
 ---
 import { translateFor } from "../lib/i18n"
+import { localeFromPath } from "../lib/locales.mjs"
 ---
-<button id="install-quest" type="button" hidden>{translateFor("Instalar Quest Merchant", /^\/en(?:\/|$)/.test(Astro.url.pathname) ? "en" : "es")}</button>
+<button id="install-quest" type="button" hidden>{translateFor("Instalar Quest Merchant", Astro.currentLocale || localeFromPath(Astro.url.pathname))}</button>
 
 <script>
   interface InstallPrompt extends Event {

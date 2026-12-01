@@ -1,3 +1,4 @@
+import { getFormattingLocale } from "../../lib/locales.mjs"
 import { translate } from "../../lib/i18n"
 import { useRef, useState } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
@@ -863,7 +864,7 @@ export default function AdminProducts() {
                       </td>
 
                       <td>
-                        ${Number(product.precio).toLocaleString("es-MX")}
+                        ${Number(product.precio).toLocaleString(getFormattingLocale())}
                       </td>
 
                       <td>{product.stock}</td>

@@ -1,4 +1,4 @@
-import { t, translate, isEnglish } from "../lib/i18n"
+import { translate } from "../lib/i18n"
 export function Loading() {
   return <div className="state-card">{translate("Cargando...")}</div>
 }

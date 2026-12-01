@@ -1,5 +1,5 @@
 import { useCatalogTranslations } from "../../lib/i18n"
-import { t, translate, isEnglish } from "../../lib/i18n"
+import { translate } from "../../lib/i18n"
 
 import { useEffect, useState } from "react"
 import ClientShell from "../../components/ClientShell"

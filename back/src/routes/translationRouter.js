@@ -5,6 +5,21 @@ import { pool } from "../db/connection.js"
 export const translationRouter = express.Router()
 
 const cache = new Map()
+// Códigos públicos -> códigos DeepL. La lista es independiente de la entrada del cliente.
+// Ejemplo de configuración futura: TRANSLATION_TARGETS={"en":"EN-US","ja":"JA"}
+let targets = { en: "EN-US" }
+try {
+  const configured = JSON.parse(process.env.TRANSLATION_TARGETS || "{}")
+  if (configured && typeof configured === "object" && !Array.isArray(configured)) {
+    for (const [code, provider] of Object.entries(configured)) {
+      if (/^[a-z]{2,3}(?:-[a-z0-9]{2,8})?$/.test(code) &&
+          typeof provider === "string" && /^[A-Z]{2,3}(?:-[A-Z]{2,8})?$/.test(provider)) {
+        Object.defineProperty(targets, code, { value: provider, enumerable: true })
+      }
+    }
+  }
+} catch { console.warn("Invalid TRANSLATION_TARGETS; using default") }
+const cacheKey = (locale, text) => JSON.stringify([locale, text])
 let requestWindow = Date.now()
 let requestCount = 0
 let day = new Date().toISOString().slice(0, 10)
@@ -27,6 +42,12 @@ translationRouter.use(express.json({ limit: "32kb" }))
 
 translationRouter.post("/", async (req, res) => {
   const texts = req.body?.texts
+  // Default para clientes antiguos, pero los nuevos envían targetLanguage.
+  const targetLanguage = req.body?.targetLanguage ?? "en"
+  if (typeof targetLanguage !== "string" || !Object.hasOwn(targets, targetLanguage)) {
+    return res.status(400).json({ error: "Unsupported target language" })
+  }
+  const providerTarget = targets[targetLanguage]
   if (!Array.isArray(texts) || texts.length === 0 || texts.length > 40 ||
       texts.some(text => typeof text !== "string" || !text.trim() || text.length > 2000) ||
       texts.reduce((sum, text) => sum + text.length, 0) > 8000) {
@@ -36,7 +57,7 @@ translationRouter.post("/", async (req, res) => {
   const key = process.env.DEEPL_API_KEY?.trim()
   if (!key) return res.status(503).json({ error: "Translation service not configured" })
 
-  const candidates = [...new Set(texts)].filter(text => !cache.has(text))
+  const candidates = [...new Set(texts)].filter(text => !cache.has(cacheKey(targetLanguage, text)))
   // Translate only text currently published in the catalog, not arbitrary
   // user input, profiles, shipping addresses or payment information.
   let missing
@@ -54,7 +75,7 @@ translationRouter.post("/", async (req, res) => {
   } catch {
     return res.status(503).json({ error: "Catalog unavailable" })
   }
-  const resolved = new Map(texts.filter(text => cache.has(text)).map(text => [text, cache.get(text)]))
+  const resolved = new Map(texts.filter(text => cache.has(cacheKey(targetLanguage, text))).map(text => [text, cache.get(cacheKey(targetLanguage, text))]))
   if (missing.length) {
     const now = Date.now()
     if (now - requestWindow >= 60000) {
@@ -84,7 +105,7 @@ translationRouter.post("/", async (req, res) => {
           Authorization: "DeepL-Auth-Key " + key,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ text: missing, source_lang: "ES", target_lang: "EN-US" }),
+        body: JSON.stringify({ text: missing, source_lang: "ES", target_lang: providerTarget }),
         signal: AbortSignal.timeout(12000)
       })
       if (!result.ok) {
@@ -99,7 +120,7 @@ translationRouter.post("/", async (req, res) => {
       missing.forEach((text, index) => {
         const translated = data.translations[index].text
         resolved.set(text, translated)
-        cache.set(text, translated)
+        cache.set(cacheKey(targetLanguage, text), translated)
       })
       while (cache.size > 2000) cache.delete(cache.keys().next().value)
     } catch {

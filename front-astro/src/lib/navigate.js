@@ -1,4 +1,4 @@
-import { localizedPath, isEnglish } from "./i18n"
+import { localizedPath, getCurrentLocale } from "./locales.mjs"
 export function navigate(path) {
-  window.location.href = localizedPath(path, isEnglish() ? "en" : "es")
+  window.location.href = localizedPath(path, getCurrentLocale())
 }

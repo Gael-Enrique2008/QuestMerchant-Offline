@@ -1,3 +1,4 @@
+import { getFormattingLocale } from "../../lib/locales.mjs"
 import { translate } from "../../lib/i18n"
 import { useState } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
@@ -42,7 +43,7 @@ export default function AdminInvoices() {
         <div className="panel">
           <div className="panel-head"><h2>{translate("Pedidos listos para facturar")}</h2></div>
           <div className="invoice-ready-grid">
-            {eligible.map((order) => <div className="invoice-ready" key={order.id}><div><strong>{order.numeroPedido}</strong><span>${Number(order.total).toLocaleString("es-MX")}</span></div><button onClick={() => prepare(order.id)}>{translate("Preparar factura")}</button></div>)}
+            {eligible.map((order) => <div className="invoice-ready" key={order.id}><div><strong>{order.numeroPedido}</strong><span>${Number(order.total).toLocaleString(getFormattingLocale())}</span></div><button onClick={() => prepare(order.id)}>{translate("Preparar factura")}</button></div>)}
           </div>
         </div>
       )}
@@ -54,9 +55,9 @@ export default function AdminInvoices() {
               {api.data.facturas.map((invoice) => (
                 <tr key={invoice.id}>
                   <td><strong>{invoice.pedido.numeroPedido}</strong></td>
-                  <td>${Number(invoice.pedido.total).toLocaleString("es-MX")}</td>
+                  <td>${Number(invoice.pedido.total).toLocaleString(getFormattingLocale())}</td>
                   <td>{invoice.folio || translate("Pendiente")}</td>
-                  <td>{new Date(invoice.fecha).toLocaleString("es-MX")}</td>
+                  <td>{new Date(invoice.fecha).toLocaleString(getFormattingLocale())}</td>
                   <td><Status value={invoice.estado} /></td>
                   <td>{invoice.xml ? "Disponible" : translate("Pendiente SOAP")}</td>
                 </tr>

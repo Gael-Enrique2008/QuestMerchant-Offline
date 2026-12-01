@@ -1,3 +1,4 @@
+import { getFormattingLocale } from "../../lib/locales.mjs"
 import { translate } from "../../lib/i18n"
 import { ErrorBox, Status } from "../../components/Ui"
 import { Q_ADMIN_PAGOS } from "../../lib/queries"
@@ -48,8 +49,8 @@ export default function AdminPayments() {
                 <tr key={payment.id}>
                   <td><strong>{payment.pedido.numeroPedido}</strong></td>
                   <td>{payment.proveedor.replaceAll("_", " ")}</td>
-                  <td>${Number(payment.monto).toLocaleString("es-MX")}</td>
-                  <td>{new Date(payment.fecha).toLocaleString("es-MX")}</td>
+                  <td>${Number(payment.monto).toLocaleString(getFormattingLocale())}</td>
+                  <td>{new Date(payment.fecha).toLocaleString(getFormattingLocale())}</td>
                   <td><Status value={payment.estado} /></td>
                 </tr>
               ))}

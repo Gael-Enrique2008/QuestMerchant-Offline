@@ -1,3 +1,4 @@
+import { getFormattingLocale } from "../../lib/locales.mjs"
 import { useCatalogTranslations } from "../../lib/i18n"
 import { translate } from "../../lib/i18n"
 
@@ -90,7 +91,7 @@ export default function Cart() {
                 <div className="cart-item-info">
                   <h3>{catalogTranslate(item.producto.nombre)}</h3>
                   <span>
-                    ${Number(item.producto.precio).toLocaleString("es-MX")}
+                    ${Number(item.producto.precio).toLocaleString(getFormattingLocale())}
                   </span>
                   {item.seleccionado === false && (
                     <small className="cart-reserved">{translate("Guardado para después")}</small>
@@ -120,7 +121,7 @@ export default function Cart() {
                 </div>
 
                 <strong>
-                  ${Number(item.producto.precio * item.cantidad).toLocaleString("es-MX")}
+                  ${Number(item.producto.precio * item.cantidad).toLocaleString(getFormattingLocale())}
                 </strong>
 
                 <button
@@ -145,7 +146,7 @@ export default function Cart() {
             <div className="summary-line total">
               <span>{translate("Total a pagar")}</span>
               <strong>
-                ${Number(totalSeleccionado).toLocaleString("es-MX")}
+                ${Number(totalSeleccionado).toLocaleString(getFormattingLocale())}
               </strong>
             </div>
 

@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, LOCALES, localeFromPath, localizedPath, stripLocale } from "./lib/locales.mjs"
 import { publicCatalogOperation } from "./lib/offlineCatalog"
 
 const manifest = self.__WB_MANIFEST
@@ -31,8 +32,9 @@ self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(await shellName)
     await cache.addAll(Array.from(shellUrls.keys(), (url) => new Request(url, { cache: "reload" })))
-    // /en es SSR y usa la misma página española; se precachea su HTML.
-    await cache.add(new Request("/en/", { cache: "reload" }))
+    // Precachear la portada de cada idioma distinto al predeterminado.
+    await cache.addAll(LOCALES.filter(locale => locale !== DEFAULT_LOCALE)
+      .map(locale => new Request(localizedPath("/", locale), { cache: "reload" })))
     await self.skipWaiting()
   })())
 })
@@ -85,7 +87,11 @@ async function remember(cache, key, response) {
 }
 
 async function pageNetworkFirst(request, url) {
-  const publicPage = /^(?:\/en)?\/?$/.test(url.pathname) || /^(?:\/en)?\/producto\/[^/]+\/?$/.test(url.pathname)
+  const locale = localeFromPath(url.pathname)
+  const path = stripLocale(url.pathname)
+  const isHome = path === "/"
+  const isProduct = /^\/producto\/[^/]+\/?$/.test(path)
+  const publicPage = isHome || isProduct
   const cache = await caches.open(await pagesName)
   const key = url.origin + (url.pathname.replace(/\/$/, "") || "/")
 
@@ -104,17 +110,16 @@ async function pageNetworkFirst(request, url) {
     if (publicPage) {
       const saved = await cache.match(key)
       if (saved) return saved
-      if (/^(?:\/en)?\/?$/.test(url.pathname)) {
-        const home = await shell.match(url.pathname.startsWith("/en") ? "/en/" : "/")
+      if (isHome) {
+        const home = await shell.match(localizedPath("/", locale))
         if (home) return home
       }
-      if (/^(?:\/en)?\/producto\/[^/]+\/?$/.test(url.pathname)) {
-        const detail = await shell.match("/offline-product/index.html") ||
-          await shell.match("/offline-product.html")
+      if (isProduct) {
+        const detail = await shell.match("/offline-product/index.html")
         if (detail) return detail
       }
     }
-    return (await shell.match(/^\/en(?:\/|$)/.test(url.pathname) ? "/offline-en.html" : fallbackUrl)) || Response.error()
+    return (await shell.match("/offline/index.html")) || (await shell.match(fallbackUrl)) || Response.error()
   }
 }
 

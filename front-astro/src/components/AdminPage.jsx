@@ -1,3 +1,4 @@
+import { stripLocale } from "../lib/locales.mjs"
 import AdminShell from "./AdminShell"
 import AdminDashboard from "../views/admin/AdminDashboard"
 import AdminProductos from "../views/admin/AdminProductos"
@@ -42,7 +43,7 @@ export default function AdminPage({ page }) {
                 logout()
                 navigate("/")
             }}
-            route={window.location.pathname.replace(/^\/en(?=\/|$)/, "")}
+            route={stripLocale(window.location.pathname)}
         >
             {content}
         </AdminShell>

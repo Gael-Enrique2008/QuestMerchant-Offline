@@ -1,3 +1,4 @@
+import { getFormattingLocale } from "../../lib/locales.mjs"
 import { translate } from "../../lib/i18n"
 import { useState } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
@@ -49,14 +50,14 @@ export default function AdminOrders() {
               <Status value={order.status} />
             </div>
             <div className="order-admin-details">
-              <span>{new Date(order.fecha).toLocaleString("es-MX")}</span>
+              <span>{new Date(order.fecha).toLocaleString(getFormattingLocale())}</span>
               <span>{order.ciudad}, {order.estado} · CP {order.codigoPostal}</span>
               <span>{order.pago?.proveedor?.replaceAll("_", " ") || translate("Sin pago")} · {order.pago?.estado?.replaceAll("_", " ") || "N/A"}</span>
             </div>
             <div className="order-lines">
-              {order.detalles.map((detail) => <div key={detail.id}><span>{detail.cantidad} × {translate(detail.producto.nombre)}</span><strong>${Number(detail.subtotal).toLocaleString("es-MX")}</strong></div>)}
+              {order.detalles.map((detail) => <div key={detail.id}><span>{detail.cantidad} × {translate(detail.producto.nombre)}</span><strong>${Number(detail.subtotal).toLocaleString(getFormattingLocale())}</strong></div>)}
             </div>
-            <div className="order-foot"><strong>${Number(order.total).toLocaleString("es-MX")}</strong><select value={order.status} onChange={(e) => change(order.id, e.target.value)} disabled={order.status === "CANCELADO"}>{statuses.map((status) => <option key={status} value={status}>{translate(status.replaceAll("_", " "))}</option>)}</select></div>
+            <div className="order-foot"><strong>${Number(order.total).toLocaleString(getFormattingLocale())}</strong><select value={order.status} onChange={(e) => change(order.id, e.target.value)} disabled={order.status === "CANCELADO"}>{statuses.map((status) => <option key={status} value={status}>{translate(status.replaceAll("_", " "))}</option>)}</select></div>
           </article>
         ))}
       </div>

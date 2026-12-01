@@ -1,3 +1,4 @@
+import { getFormattingLocale } from "../../lib/locales.mjs"
 import { useCatalogTranslations } from "../../lib/i18n"
 import { translate } from "../../lib/i18n"
 import { useState } from "react"
@@ -200,7 +201,7 @@ export default function Checkout() {
           <p>
             Total:{" "}
             <strong>
-              {Number(order.total).toLocaleString("es-MX", {
+              {Number(order.total).toLocaleString(getFormattingLocale(), {
                 style: "currency",
                 currency: "MXN"
               })}
@@ -500,7 +501,7 @@ export default function Checkout() {
                 <strong>
                   {Number(
                     item.producto.precio * item.cantidad
-                  ).toLocaleString("es-MX", {
+                  ).toLocaleString(getFormattingLocale(), {
                     style: "currency",
                     currency: "MXN"
                   })}
@@ -512,7 +513,7 @@ export default function Checkout() {
               <span>Total</span>
 
               <strong>
-                {Number(total).toLocaleString("es-MX", {
+                {Number(total).toLocaleString(getFormattingLocale(), {
                   style: "currency",
                   currency: "MXN"
                 })}

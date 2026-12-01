@@ -1,5 +1,5 @@
 import LanguageSelector from "./LanguageSelector"
-import { t, translate, isEnglish } from "../lib/i18n"
+import { translate } from "../lib/i18n"
 
 import { useEffect, useState } from "react"
 import { useCartStore, selectCount } from "../store/cartStore"

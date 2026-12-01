@@ -4,13 +4,14 @@ import react from "@astrojs/react"
 import netlify from "@astrojs/netlify"
 import tailwindcss from "@tailwindcss/vite"
 import { AstroPWAIntegration } from "@vite-pwa/astro"
+import { DEFAULT_LOCALE, LOCALES } from "./src/lib/locales.mjs"
 
 export default defineConfig({
   output: "server",
       site: process.env.PUBLIC_SITE_URL || process.env.URL || undefined,
       i18n: {
-        defaultLocale: "es",
-        locales: ["es", "en"],
+        defaultLocale: DEFAULT_LOCALE,
+        locales: [...LOCALES],
         routing: { prefixDefaultLocale: false }
       },
   integrations: [
@@ -41,7 +42,7 @@ export default defineConfig({
           "index.html",
           "offline-product/index.html",
           "offline.html",
-          "offline-en.html",
+          "offline/index.html",
           "_astro/**/*.{css,js,woff2}",
           "icons/*.png",
           "images/*",

@@ -1,3 +1,4 @@
+import { getFormattingLocale } from "../../lib/locales.mjs"
 import { translate } from "../../lib/i18n"
 import { useEffect } from "react"
 import { ErrorBox, Status } from "../../components/Ui"
@@ -7,14 +8,14 @@ import { DashboardSkeleton } from "../../components/skeletons"
 import { useBackofficeRefresh } from "../../lib/useBackofficeRefresh"
 
 const formatoDinero = (valor) =>
-  Number(valor || 0).toLocaleString("es-MX", {
+  Number(valor || 0).toLocaleString(getFormattingLocale(), {
     style: "currency",
     currency: "MXN"
   })
 
 const formatoFecha = (fecha) =>
   fecha
-    ? new Date(fecha).toLocaleString("es-MX")
+    ? new Date(fecha).toLocaleString(getFormattingLocale())
     : translate("Sin fecha")
 
 const nombreProveedor = (proveedor) => {

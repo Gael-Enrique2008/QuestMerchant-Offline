@@ -17,6 +17,7 @@ import Page14 from "../recuperar-contrasena.astro"
 import Page15 from "../registro.astro"
 import Page16 from "../restablecer-contrasena.astro"
 import { translateFor } from "../../lib/i18n"
+import { isLocale, DEFAULT_LOCALE } from "../../lib/locales.mjs"
 import ProductPage from "../producto/[id].astro"
 export const prerender = false
 const pages = {
@@ -39,7 +40,9 @@ const pages = {
   'restablecer-contrasena': Page16,
 }
 const path = (Astro.params.path || "").replace(/\/$/, "")
-const Page = /^producto\/[^/]+$/.test(path) ? ProductPage : Object.hasOwn(pages, path) ? pages[path] : null
+const locale = Astro.params.locale
+const validLocale = isLocale(locale) && locale !== DEFAULT_LOCALE
+const Page = !validLocale ? null : /^producto\/[^/]+$/.test(path) ? ProductPage : Object.hasOwn(pages, path) ? pages[path] : null
 if (!Page) Astro.response.status = 404
 ---
-{Page ? <Page /> : <p>{translateFor("Página no encontrada", "en")}</p>}
+{Page ? <Page /> : <p>{translateFor("Página no encontrada", isLocale(locale) ? locale : DEFAULT_LOCALE)}</p>}

@@ -1,5 +1,6 @@
+import { getFormattingLocale } from "../../lib/locales.mjs"
 import { useCatalogTranslations } from "../../lib/i18n"
-import { t, translate, isEnglish } from "../../lib/i18n"
+import { translate } from "../../lib/i18n"
 
 import { useEffect, useState } from "react"
 import ClientShell from "../../components/ClientShell"
@@ -201,7 +202,7 @@ export default function ProductDetail({ id: routeId }) {
               $
               {Number(
                 product.precio
-              ).toLocaleString("es-MX")}
+              ).toLocaleString(getFormattingLocale())}
             </strong>
 
             <span

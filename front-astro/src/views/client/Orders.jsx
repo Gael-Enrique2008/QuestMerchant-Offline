@@ -1,3 +1,4 @@
+import { getFormattingLocale } from "../../lib/locales.mjs"
 import { useCatalogTranslations } from "../../lib/i18n"
 import { translate } from "../../lib/i18n"
 
@@ -304,7 +305,7 @@ export default function Orders() {
                   </span>
 
                   <h3>
-                    {new Date(order.fecha).toLocaleString("es-MX")}
+                    {new Date(order.fecha).toLocaleString(getFormattingLocale())}
                   </h3>
                 </div>
 
@@ -318,7 +319,7 @@ export default function Orders() {
                   </span>
 
                   <strong>
-                    {Number(detail.subtotal).toLocaleString("es-MX", {
+                    {Number(detail.subtotal).toLocaleString(getFormattingLocale(), {
                       style: "currency",
                       currency: "MXN"
                     })}
@@ -334,7 +335,7 @@ export default function Orders() {
                 </span>
 
                 <strong>
-                  {Number(order.total).toLocaleString("es-MX", {
+                  {Number(order.total).toLocaleString(getFormattingLocale(), {
                     style: "currency",
                     currency: "MXN"
                   })}

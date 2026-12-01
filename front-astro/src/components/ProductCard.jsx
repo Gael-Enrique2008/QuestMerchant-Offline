@@ -1,4 +1,5 @@
-import { t, translate, isEnglish } from "../lib/i18n"
+import { getFormattingLocale } from "../lib/locales.mjs"
+import { translate } from "../lib/i18n"
 import { TiltCard } from "@/components/motion/tilt-card"
 
 export default function ProductCard({
@@ -69,7 +70,7 @@ export default function ProductCard({
 
         <div className="product-footer">
           <strong>
-            ${Number(product.precio).toLocaleString("es-MX")}
+            ${Number(product.precio).toLocaleString(getFormattingLocale())}
           </strong>
         </div>
       </article>
