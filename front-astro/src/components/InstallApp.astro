@@ -1,4 +1,7 @@
-<button id="install-quest" type="button" hidden>{Astro.currentLocale === "en" ? "Install Quest Merchant" : "Instalar Quest Merchant"}</button>
+---
+import { translateFor } from "../lib/i18n"
+---
+<button id="install-quest" type="button" hidden>{translateFor("Instalar Quest Merchant", /^\/en(?:\/|$)/.test(Astro.url.pathname) ? "en" : "es")}</button>
 
 <script>
   interface InstallPrompt extends Event {

@@ -1,4 +1,4 @@
-import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
+import { useCatalogTranslations } from "../../lib/i18n"
 import { t, translate, isEnglish } from "../../lib/i18n"
 
 import { useEffect, useState } from "react"
@@ -12,7 +12,9 @@ import { useApi } from "../../lib/useApi"
 import { useCatalogoEnVivo } from "../../lib/useCatalogoEnVivo"
 import { navigate } from "../../lib/navigate"
 
-export default function ProductDetail({ id }) {
+export default function ProductDetail({ id: routeId }) {
+  const id = routeId || decodeURIComponent(window.location.pathname.replace(/\/$/, "").split("/").pop())
+  useEffect(() => { document.title = translate("Producto") }, [])
   const [quantity, setQuantity] = useState(1)
   const [toast, setToast] = useState("")
 
@@ -117,7 +119,7 @@ export default function ProductDetail({ id }) {
       }
       onCategory={() => navigate("/")}
     >
-      {catalogTranslationUnavailable && <p role="status">Some product translations are unavailable. Original text is shown.</p>}
+      {catalogTranslationUnavailable && <p role="status">{translate("Algunas traducciones no están disponibles. Se muestra el texto original.")}</p>}
       {toast && (
         <div className="toast" role="status">
           {translate(toast)}
@@ -163,6 +165,7 @@ export default function ProductDetail({ id }) {
             <img
               className="detail-image"
               src={product.imagen || "/images/dados-arcanos.jpg"}
+              onError={event => { if (!event.currentTarget.src.endsWith("/images/dados-arcanos.jpg")) event.currentTarget.src = "/images/dados-arcanos.jpg" }}
               alt={catalogTranslate(product.nombre)}
               width={800}
               height={600}

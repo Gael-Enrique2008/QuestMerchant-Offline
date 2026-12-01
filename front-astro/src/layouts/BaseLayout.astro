@@ -6,8 +6,7 @@ import "../styles/styles.css"
     import { getRelativeLocaleUrl } from "astro:i18n"
     import { translateFor } from "../lib/i18n"
 
-    const locale = Astro.currentLocale === "en" ? "en" : "es"
-    const en = locale === "en"
+    const locale = /^\/en(?:\/|$)/.test(Astro.url.pathname) ? "en" : "es"
     const path = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/"
     const localized = true
     const esUrl = getRelativeLocaleUrl("es", path.slice(1))
@@ -16,7 +15,7 @@ import "../styles/styles.css"
 
 const {
   title = "Quest Merchant | Tienda de juegos de rol",
-  description = en ? "Discover rulebooks, dice, miniatures and accessories for role-playing games." : "Descubre manuales, dados, miniaturas y accesorios para tus aventuras de rol en Quest Merchant.",
+  description = "Descubre manuales, dados, miniaturas y accesorios para tus aventuras de rol en Quest Merchant.",
   noReferrer = false
 } = Astro.props
 ---
@@ -46,7 +45,7 @@ const {
     </script>
 
     <!-- SEO: descripción de la página -->
-    <meta name="description" content={description} />
+    <meta name="description" content={translateFor(description, locale)} />
 
     <!-- Política de referencia -->
     {noReferrer && (
@@ -55,6 +54,10 @@ const {
   </head>
 
   <body>
+    <!-- El shell offline conserva la URL original de la ficha. -->
+    <script is:inline>
+      document.documentElement.lang = /^\/en(?:\/|$)/.test(location.pathname) ? "en" : "es";
+    </script>
     <slot />
   </body>
 </html>

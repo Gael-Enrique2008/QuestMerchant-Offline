@@ -1,4 +1,4 @@
-import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
+import { useCatalogTranslations } from "../../lib/i18n"
 import { t, translate, isEnglish } from "../../lib/i18n"
 
 import { useEffect, useState } from "react"
@@ -31,10 +31,10 @@ export default function Home() {
   } = useApi(
     Q_CATALOGO,
     {
-      busqueda: isEnglish() ? null : search || null,
-      categoriaId: categoryId
+      busqueda: null,
+      categoriaId: null
     },
-    [search, categoryId, usuario?.id]
+    [usuario?.id]
   )
 
   useCatalogoEnVivo(refresh)
@@ -45,10 +45,14 @@ export default function Home() {
   }, [usuario?.id])
 
   const categories = data?.categorias || []
-  const { translate: catalogTranslate, unavailable: catalogTranslationUnavailable } = useCatalogTranslations(data)
+  const { translate: catalogTranslate, unavailable: catalogTranslationUnavailable } = useCatalogTranslations(data, true)
   const products = (data?.productos || []).filter(product =>
-        !isEnglish() || [product.nombre, product.descripcion].some(value =>
-          String(catalogTranslate(value) ?? "").toLowerCase().includes(search.toLowerCase())
+        (!categoryId || [product.categoria, ...(product.categorias || [])].some(category =>
+          String(category?.id) === String(categoryId)
+        )) && [product.nombre, product.descripcion].some(value =>
+          [value, catalogTranslate(value)].some(text =>
+            String(text ?? "").toLowerCase().includes(search.trim().toLowerCase())
+          )
         )
       )
 
@@ -171,7 +175,7 @@ export default function Home() {
       </section>
 
       <section className="catalog-section">
-        {catalogTranslationUnavailable && <p role="status">Some product translations are unavailable. Original text is shown.</p>}
+        {catalogTranslationUnavailable && <p role="status">{translate("Algunas traducciones no están disponibles. Se muestra el texto original.")}</p>}
         <div className="section-heading">
           <div>
             <span className="eyebrow">

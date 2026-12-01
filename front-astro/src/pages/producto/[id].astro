@@ -4,7 +4,7 @@ import ProductDetail from "../../views/client/ProductDetail.jsx"
 
 export const prerender = false
 
-const { id } = Astro.params
+const id = Astro.url.pathname.replace(/\/$/, "").split("/").pop()
 ---
 
 <BaseLayout title="Producto">

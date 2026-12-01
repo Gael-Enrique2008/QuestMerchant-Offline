@@ -37,9 +37,9 @@ export default defineConfig({
       injectRegister: false,
       buildSW: {
         swSrc: "src/sw.js",
-        globPatterns: ["index.html", "en/index.html", "offline.html", "offline-en.html", "_astro/**/*.{css,js,woff2}", "icons/*.png", "favicon.{svg,ico}"],
+        globPatterns: ["index.html", "offline-product/index.html", "offline-product.html", "offline.html", "offline-en.html", "_astro/**/*.{css,js,woff2}", "icons/*.png", "images/*", "avatars/*", "favicon.{svg,ico}"],
         manifestTransforms: [async (entries) => ({
-          manifest: entries.map((entry) => entry.url === "index.html" ? { ...entry, url: "/" } : entry.url === "en/index.html" ? { ...entry, url: "/en" } : entry),
+          manifest: entries.map((entry) => entry.url === "index.html" ? { ...entry, url: "/" } : entry),
           warnings: []
         })]
       }

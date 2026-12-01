@@ -1,3 +1,4 @@
+import LanguageSelector from "./LanguageSelector"
 import { t, translate, isEnglish } from "../lib/i18n"
 
 import { useEffect, useState } from "react"
@@ -102,16 +103,7 @@ export default function ClientShell({
         </div>
 
         <div className="top-actions">
-              <select className="language-select" aria-label={translate("Idioma")}
-                value={isEnglish() ? "en" : "es"}
-                onChange={(event) => {
-                  const path = location.pathname.replace(/^\/en(?=\/|$)/, "") || "/"
-                  const target = path
-                  location.href = (event.target.value === "en" ? "/en" : "") + target + location.search
-                }}>
-                <option value="es">ES</option>
-                <option value="en">EN</option>
-              </select>
+              <LanguageSelector />
 
           <button
             className="ghost cart-button"

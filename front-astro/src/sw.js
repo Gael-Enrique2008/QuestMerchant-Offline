@@ -7,7 +7,8 @@ const entries = manifest.map(({ url, revision }) => [
   revision
 ]).sort(([a], [b]) => a.localeCompare(b))
 const shellUrls = new Map(entries)
-const dataCache = prefix + "catalogo-v1"
+const dataCache = prefix + "catalogo-v2"
+const imageCache = prefix + "imagenes-v1"
 const fallbackUrl = "/offline.html"
 const graphqlUrl = new URL(
   import.meta.env.PUBLIC_GRAPHQL_URL?.trim() || "http://localhost:4000/",
@@ -30,13 +31,15 @@ self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(await shellName)
     await cache.addAll(Array.from(shellUrls.keys(), (url) => new Request(url, { cache: "reload" })))
+    // /en es SSR y usa la misma página española; se precachea su HTML.
+    await cache.add(new Request("/en/", { cache: "reload" }))
     await self.skipWaiting()
   })())
 })
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
-    const active = new Set([await shellName, await pagesName, dataCache])
+    const active = new Set([await shellName, await pagesName, dataCache, imageCache])
     await self.clients.claim()
     for (const name of await caches.keys()) {
       if (name.startsWith(prefix) && !active.has(name)) await caches.delete(name)
@@ -64,13 +67,13 @@ self.addEventListener("fetch", (event) => {
   const localAsset = ownOrigin && (
     shellUrls.has(url.href) ||
     url.pathname.startsWith("/_astro/") ||
-    url.pathname.startsWith("/images/")
+    url.pathname.startsWith("/images/") || url.pathname.startsWith("/avatars/")
   )
   const productImage = request.destination === "image" &&
     (url.origin === "https://res.cloudinary.com" ||
       (url.origin === new URL(graphqlUrl).origin && url.pathname.startsWith("/uploads/")))
 
-  if (localAsset || productImage) event.respondWith(assetCacheFirst(request))
+  if (localAsset || productImage) event.respondWith(assetCacheFirst(request, productImage))
 })
 
 async function remember(cache, key, response) {
@@ -102,16 +105,21 @@ async function pageNetworkFirst(request, url) {
       const saved = await cache.match(key)
       if (saved) return saved
       if (/^(?:\/en)?\/?$/.test(url.pathname)) {
-        const home = await shell.match(url.pathname.startsWith("/en") ? "/en" : "/")
+        const home = await shell.match(url.pathname.startsWith("/en") ? "/en/" : "/")
         if (home) return home
+      }
+      if (/^(?:\/en)?\/producto\/[^/]+\/?$/.test(url.pathname)) {
+        const detail = await shell.match("/offline-product/index.html") ||
+          await shell.match("/offline-product.html")
+        if (detail) return detail
       }
     }
     return (await shell.match(/^\/en(?:\/|$)/.test(url.pathname) ? "/offline-en.html" : fallbackUrl)) || Response.error()
   }
 }
 
-async function assetCacheFirst(request) {
-  const cache = await caches.open(await shellName)
+async function assetCacheFirst(request, productImage = false) {
+  const cache = await caches.open(productImage ? imageCache : await shellName)
   const saved = await cache.match(request)
       if (saved) return saved
 
@@ -141,10 +149,7 @@ async function catalogNetworkFirst(request) {
   const args = body.operationName === "Catalogo"
     ? [variables.busqueda ?? null, variables.categoriaId ?? null]
     : body.operationName === "Producto" ? [String(variables.id)] : []
-  const key = new URL("/__quest_cache__/graphql", self.location.origin)
-  key.searchParams.set("endpoint", graphqlUrl)
-  key.searchParams.set("operation", body.operationName)
-  key.searchParams.set("variables", JSON.stringify(args))
+  const key = cacheKey(body.operationName, args)
   const cache = await caches.open(dataCache)
 
   try {
@@ -157,17 +162,41 @@ async function catalogNetworkFirst(request) {
         const json = JSON.stringify({ data: result.data }, (name, value) =>
           name === "esFavorito" ? false : value
         )
-        await remember(cache, key.href, new Response(json, {
-          headers: { "Content-Type": "application/json", "X-Quest-Offline": "cache" }
-        }))
+        await remember(cache, key, cachedJson(JSON.parse(json).data))
+        if (body.operationName === "Catalogo") {
+          await remember(cache, cacheKey("Categorias", []), cachedJson({ categorias: result.data.categorias }))
+        }
       }
     }
     return response
   } catch {
-    return (await cache.match(key.href)) || new Response(JSON.stringify({
+    // La ficha puede no haberse abierto nunca: el catálogo contiene todos sus campos.
+    const full = await cache.match(cacheKey("Catalogo", [null, null]))
+    const catalog = full ? (await full.json()).data : null
+    if (catalog && body.operationName === "Producto") {
+      const product = catalog.productos.find(item => String(item.id) === String(variables.id))
+      // No inventamos datos: solo devolvemos lo guardado en la página principal.
+      if (product) return cachedJson({ producto: product })
+      return cachedJson({ producto: null })
+    }
+    if (catalog && body.operationName === "Categorias") return cachedJson({ categorias: catalog.categorias })
+    return (await cache.match(key)) || new Response(JSON.stringify({
       errors: [{ message: "Esta consulta no está guardada. Conéctate a Internet y vuelve a intentarlo." }]
     }), {
       headers: { "Content-Type": "application/json" }
     })
   }
+}
+
+function cacheKey(operation, args) {
+  const url = new URL("/__quest_cache__/graphql", self.location.origin)
+  url.searchParams.set("endpoint", graphqlUrl)
+  url.searchParams.set("operation", operation)
+  url.searchParams.set("variables", JSON.stringify(args))
+  return url.href
+}
+function cachedJson(data) {
+  return new Response(JSON.stringify({ data }), {
+    headers: { "Content-Type": "application/json", "X-Quest-Offline": "cache" }
+  })
 }

@@ -1,0 +1,45 @@
+---
+import Page0 from "../admin/categorias.astro"
+import Page1 from "../admin/facturas.astro"
+import Page2 from "../admin/index.astro"
+import Page3 from "../admin/inventario.astro"
+import Page4 from "../admin/pagos.astro"
+import Page5 from "../admin/pedidos.astro"
+import Page6 from "../admin/productos.astro"
+import Page7 from "../admin/usuarios.astro"
+import Page8 from "../carrito.astro"
+import Page9 from "../checkout.astro"
+import Page10 from "../index.astro"
+import Page11 from "../login.astro"
+import Page12 from "../me-gusta.astro"
+import Page13 from "../pedidos.astro"
+import Page14 from "../recuperar-contrasena.astro"
+import Page15 from "../registro.astro"
+import Page16 from "../restablecer-contrasena.astro"
+import { translateFor } from "../../lib/i18n"
+import ProductPage from "../producto/[id].astro"
+export const prerender = false
+const pages = {
+  'admin/categorias': Page0,
+  'admin/facturas': Page1,
+  'admin': Page2,
+  'admin/inventario': Page3,
+  'admin/pagos': Page4,
+  'admin/pedidos': Page5,
+  'admin/productos': Page6,
+  'admin/usuarios': Page7,
+  'carrito': Page8,
+  'checkout': Page9,
+  '': Page10,
+  'login': Page11,
+  'me-gusta': Page12,
+  'pedidos': Page13,
+  'recuperar-contrasena': Page14,
+  'registro': Page15,
+  'restablecer-contrasena': Page16,
+}
+const path = (Astro.params.path || "").replace(/\/$/, "")
+const Page = /^producto\/[^/]+$/.test(path) ? ProductPage : Object.hasOwn(pages, path) ? pages[path] : null
+if (!Page) Astro.response.status = 404
+---
+{Page ? <Page /> : <p>{translateFor("Página no encontrada", "en")}</p>}

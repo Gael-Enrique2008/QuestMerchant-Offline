@@ -1,4 +1,4 @@
-import { useCatalogTranslations } from "../../lib/useCatalogTranslations"
+import { useCatalogTranslations } from "../../lib/i18n"
 import { translate } from "../../lib/i18n"
 
 import ClientShell from "../../components/ClientShell"

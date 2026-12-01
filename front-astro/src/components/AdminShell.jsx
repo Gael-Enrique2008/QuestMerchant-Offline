@@ -1,3 +1,4 @@
+import LanguageSelector from "./LanguageSelector"
 import { translate } from "../lib/i18n"
 const items = [
   ["/admin", "Dashboard"],
@@ -15,10 +16,7 @@ export default function AdminShell({ children, navigate, admin, logout, route })
     <div className="admin-shell">
       <aside className="admin-nav">
         <button className="admin-brand" onClick={() => navigate("/admin")}>Quest Merchant</button>
-        <select aria-label={translate("Idioma")} value={location.pathname.startsWith("/en") ? "en" : "es"} onChange={event => {
-          const path = location.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
-          location.href = (event.target.value === "en" ? "/en" : "") + path + location.search;
-        }}><option value="es">ES</option><option value="en">EN</option></select>
+        <LanguageSelector />
         <span className="admin-kicker">{translate("PANEL ADMIN")}</span>
         <nav>
           {items.map(([path, label]) => (

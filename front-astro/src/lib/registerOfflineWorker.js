@@ -20,7 +20,7 @@ export function waitForOfflineWorker() {
   if (!pending || navigator.serviceWorker.controller) return
 
   firstControl ??= new Promise((resolve) => {
-    const timer = setTimeout(finish, 2500)
+    const timer = setTimeout(finish, 15000)
     function finish() {
       clearTimeout(timer)
       navigator.serviceWorker.removeEventListener("controllerchange", finish)
